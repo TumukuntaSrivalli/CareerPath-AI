@@ -1,18 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
   <defs>
-    <linearGradient id="cpFavBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4F46E5" />
-      <stop offset="60%" stop-color="#6366F1" />
+    <linearGradient id="cpFavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4338CA" />
+      <stop offset="55%" stop-color="#6366F1" />
       <stop offset="100%" stop-color="#10B981" />
     </linearGradient>
-    <linearGradient id="cpFavSpark" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#A7F3D0" />
-    </linearGradient>
   </defs>
-  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#cpFavBg)" />
-  <path d="M11 27.5C15 27.5 16.5 21 20.5 19.5C24.5 18 25.5 13 29 11.5" stroke="url(#cpFavSpark)" stroke-width="2.8" stroke-linecap="round" />
-  <circle cx="11" cy="27.5" r="2.2" fill="#FFFFFF" opacity="0.9" />
-  <circle cx="20.5" cy="19.5" r="2.2" fill="#FFFFFF" />
-  <path d="M29 7.5L30.1 10.4L33 11.5L30.1 12.6L29 15.5L27.9 12.6L25 11.5L27.9 10.4L29 7.5Z" fill="#FFFFFF" />
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#cpFavGrad)" />
+  <path d="M12 10.5C12 9.67 12.67 9 13.5 9H21.5L26 13.5V28.5C26 29.33 25.33 30 24.5 30H13.5C12.67 30 12 29.33 12 28.5V10.5Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round" />
+  <path d="M15.5 16H21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+  <path d="M15.5 20H19.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
+  <path d="M16 25.5L23.5 18L28.5 13" stroke="#A7F3D0" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M24 13H28.5V17.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
