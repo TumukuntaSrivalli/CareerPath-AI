@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
   Terminal, Sparkles, Send, CheckCircle2, AlertCircle, 
-  ChevronRight, RotateCcw, Lightbulb, ChevronDown, Check
+  ChevronRight, RotateCcw, Lightbulb, ChevronDown, Check,
+  Mic, MicOff, Clock, Play, Pause
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { apiClient } from '../api';
@@ -172,6 +173,74 @@ export const InterviewPage = () => {
   const [evaluation, setEvaluation] = useState<EvaluationResult | null>(null);
   const [showStarGuide, setShowStarGuide] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [timeLeft, setTimeLeft] = useState(120);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const recognitionRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (!timerRunning) return;
+    if (timeLeft <= 0) {
+      setTimerRunning(false);
+      return;
+    }
+    const id = setInterval(() => {
+      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [timerRunning, timeLeft]);
+
+  const formatTime = (secs: number) => {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
+  const toggleVoiceInput = () => {
+    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setErrorMsg('Voice input is supported in Chrome, Edge, and Safari browsers.');
+      return;
+    }
+
+    if (isRecording && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setIsRecording(false);
+      return;
+    }
+
+    const recognition = new SpeechRec();
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.lang = 'en-US';
+
+    recognition.onresult = (event: any) => {
+      let transcript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          transcript += event.results[i][0].transcript + ' ';
+        }
+      }
+      if (transcript.trim()) {
+        setAnswerText((prev) => (prev ? `${prev.trim()} ${transcript.trim()}` : transcript.trim()));
+      }
+    };
+
+    recognition.onerror = () => {
+      setIsRecording(false);
+    };
+
+    recognition.onend = () => {
+      setIsRecording(false);
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsRecording(true);
+    if (!timerRunning && timeLeft === 120) {
+      setTimerRunning(true);
+    }
+  };
 
   const roles = [
     'Full-Stack Engineer',
@@ -377,6 +446,8 @@ export const InterviewPage = () => {
                         setActiveQuestion(q);
                         setEvaluation(null);
                         setAnswerText('');
+                        setTimeLeft(120);
+                        setTimerRunning(false);
                       }}
                       style={{
                         padding: '16px',
@@ -479,15 +550,74 @@ export const InterviewPage = () => {
                     </div>
                   </div>
 
-                  {/* Answer Input */}
+                  {/* Answer Input + Voice + Countdown Timer */}
                   <div style={{ marginBottom: '16px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
                       <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
                         YOUR RESPONSE
                       </label>
-                      <span style={{ fontSize: '0.8rem', color: wordCount >= 30 ? '#10B981' : 'var(--text-muted)' }}>
-                        {wordCount} words {wordCount < 30 ? '(Aim for 40–120 words)' : '✓ Good length'}
-                      </span>
+
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        {/* 2-Min Interview Countdown Timer */}
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            padding: '4px 10px',
+                            borderRadius: '8px',
+                            background: timeLeft <= 20 ? 'var(--danger-subtle)' : 'var(--bg-surface)',
+                            border: `1px solid ${timeLeft <= 20 ? 'var(--danger-border)' : 'var(--border-color)'}`,
+                            color: timeLeft <= 20 ? 'var(--danger)' : 'var(--text-primary)',
+                            fontSize: '0.8rem',
+                            fontWeight: 700,
+                            fontVariantNumeric: 'tabular-nums'
+                          }}
+                        >
+                          <Clock size={13} />
+                          <span>{formatTime(timeLeft)}</span>
+                          <button
+                            type="button"
+                            onClick={() => setTimerRunning(!timerRunning)}
+                            title={timerRunning ? 'Pause timer' : 'Start 2-min timer'}
+                            style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', display: 'flex', padding: '2px' }}
+                          >
+                            {timerRunning ? <Pause size={13} /> : <Play size={13} />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => { setTimerRunning(false); setTimeLeft(120); }}
+                            title="Reset timer"
+                            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', padding: '2px' }}
+                          >
+                            <RotateCcw size={12} />
+                          </button>
+                        </div>
+
+                        {/* Voice Mock Interview Button */}
+                        <button
+                          type="button"
+                          onClick={toggleVoiceInput}
+                          className="btn-secondary"
+                          style={{
+                            padding: '5px 12px',
+                            fontSize: '0.8rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            borderColor: isRecording ? 'var(--danger)' : 'var(--border-color)',
+                            color: isRecording ? 'var(--danger)' : 'var(--text-primary)',
+                            background: isRecording ? 'var(--danger-subtle)' : 'transparent'
+                          }}
+                        >
+                          {isRecording ? <MicOff size={14} /> : <Mic size={14} />}
+                          <span>{isRecording ? 'Stop Voice' : 'Speak Answer'}</span>
+                        </button>
+
+                        <span style={{ fontSize: '0.8rem', color: wordCount >= 30 ? 'var(--success)' : 'var(--text-muted)' }}>
+                          {wordCount} words {wordCount < 30 ? '(Aim for 40–120)' : '✓ Good'}
+                        </span>
+                      </div>
                     </div>
                     <textarea
                       rows={7}

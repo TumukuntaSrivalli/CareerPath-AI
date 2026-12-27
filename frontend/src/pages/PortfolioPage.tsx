@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { 
   Award, ExternalLink, Plus, Trash2, CheckCircle2, 
-  FolderGit2, Globe, FileCode, CheckSquare, Sparkles 
+  FolderGit2, Globe, FileCode, CheckSquare, Sparkles, Loader2 
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { apiClient } from '../api';
@@ -74,6 +74,9 @@ export const PortfolioPage = () => {
   const [url, setUrl] = useState('');
   const [tagsInput, setTagsInput] = useState('');
   const [description, setDescription] = useState('');
+  const [githubUsername, setGithubUsername] = useState('');
+  const [importingGithub, setImportingGithub] = useState(false);
+  const [githubFeedback, setGithubFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   useEffect(() => {
     localStorage.setItem('careerpath_portfolio_items', JSON.stringify(items));
@@ -117,6 +120,39 @@ export const PortfolioPage = () => {
     }
   };
 
+  const handleGithubImport = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!githubUsername.trim()) return;
+    setImportingGithub(true);
+    setGithubFeedback(null);
+    try {
+      const res = await apiClient.post('/portfolio/github-import', {
+        username: githubUsername.trim()
+      });
+      const newItems = res.data?.items || [];
+      if (newItems.length > 0) {
+        setItems((prev) => [...newItems, ...prev]);
+        setGithubFeedback({
+          type: 'success',
+          text: `Imported ${newItems.length} verified repositories from @${res.data.username}!`
+        });
+      } else {
+        setGithubFeedback({
+          type: 'success',
+          text: `All recent repositories from @${res.data.username} are already in your portfolio.`
+        });
+      }
+      setGithubUsername('');
+    } catch (err: any) {
+      setGithubFeedback({
+        type: 'error',
+        text: err.message || 'Could not import GitHub repositories.'
+      });
+    } finally {
+      setImportingGithub(false);
+    }
+  };
+
   const filteredItems = activeCategory === 'All' 
     ? items 
     : items.filter((i) => i.category === activeCategory);
@@ -139,6 +175,77 @@ export const PortfolioPage = () => {
             In software hiring, working software and code repositories provide decisive proof. Connect your GitHub repositories, live demo deployments, and certifications here.
           </p>
         </div>
+
+        {/* 1-Click GitHub Profile Importer */}
+        <form
+          onSubmit={handleGithubImport}
+          style={{
+            background: 'var(--card-bg)',
+            border: '1px solid var(--border-color)',
+            borderRadius: '14px',
+            padding: '18px 22px',
+            marginBottom: '24px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '14px'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: '240px' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'var(--primary-subtle)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <FolderGit2 size={20} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+                1-Click GitHub Repo Importer
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                Auto-import your public repositories, languages, and stars as verified proof-of-work.
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: '10px', flex: 1, maxWidth: '420px', minWidth: '240px' }}>
+            <input
+              type="text"
+              value={githubUsername}
+              onChange={(e) => setGithubUsername(e.target.value)}
+              placeholder="GitHub username (e.g. TumukuntaSrivalli)"
+              style={{
+                flex: 1,
+                padding: '10px 14px',
+                borderRadius: '8px',
+                border: '1px solid var(--border-color)',
+                background: 'var(--input-bg)',
+                color: 'var(--text-primary)',
+                fontSize: '0.88rem'
+              }}
+            />
+            <button
+              type="submit"
+              className="btn-primary"
+              disabled={importingGithub || !githubUsername.trim()}
+              style={{ padding: '10px 16px', fontSize: '0.85rem', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '6px' }}
+            >
+              {importingGithub ? <Loader2 size={15} className="spinner" /> : <Sparkles size={15} />}
+              {importingGithub ? 'Importing...' : 'Import Repos'}
+            </button>
+          </div>
+
+          {githubFeedback && (
+            <div
+              style={{
+                width: '100%',
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                color: githubFeedback.type === 'success' ? 'var(--success)' : 'var(--danger)'
+              }}
+            >
+              {githubFeedback.text}
+            </div>
+          )}
+        </form>
 
         {/* Top Control Bar: Categories & Add Button */}
         <div style={{

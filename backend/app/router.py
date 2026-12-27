@@ -4,6 +4,7 @@ from typing import List, Optional
 import datetime
 import re
 import secrets
+import httpx
 
 from app.database import get_db
 from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile, User, PortfolioItem
@@ -1153,4 +1154,84 @@ def delete_portfolio_item(
     db.delete(item)
     db.commit()
     return {"status": "success"}
+
+@api_router.post("/portfolio/github-import")
+async def import_github_repos(
+    payload: dict,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    username = str(payload.get("username", "")).strip().lstrip("@")
+    if not username or not re.match(r"^[a-zA-Z0-9-]{1,39}$", username):
+        raise HTTPException(status_code=400, detail="Please enter a valid GitHub username.")
+
+    current_user = _get_optional_user(authorization, db)
+    url = f"https://api.github.com/users/{username}/repos?sort=updated&per_page=8"
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "CareerPathAI"}
+
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            resp = await client.get(url, headers=headers)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Could not reach GitHub API: {str(exc)}")
+
+    if resp.status_code == 404:
+        raise HTTPException(status_code=404, detail=f"GitHub user '{username}' was not found.")
+    if resp.status_code != 200:
+        raise HTTPException(status_code=502, detail="GitHub API rate limit or error. Please try again shortly.")
+
+    repos = resp.json()
+    non_forks = [r for r in repos if not r.get("fork")] or repos
+    selected = non_forks[:6]
+
+    existing_urls = {
+        row.url
+        for row in db.query(PortfolioItem).filter(
+            PortfolioItem.user_id == (current_user.id if current_user else None)
+        ).all()
+    }
+
+    imported = []
+    for repo in selected:
+        html_url = repo.get("html_url")
+        if not html_url or html_url in existing_urls:
+            continue
+        tags = []
+        if repo.get("language"):
+            tags.append(repo["language"])
+        for t in (repo.get("topics") or [])[:4]:
+            if t not in tags:
+                tags.append(t)
+        stars = repo.get("stargazers_count", 0)
+        desc = repo.get("description") or f"Public GitHub repository by @{username}."
+        if stars > 0:
+            desc = f"{desc} (★ {stars})"
+
+        item = PortfolioItem(
+            user_id=current_user.id if current_user else None,
+            title=repo.get("name", "GitHub Repository"),
+            category="Code Repository",
+            url=html_url,
+            tags=tags or ["GitHub"],
+            description=desc,
+            verified_status=f"GitHub Verified (@{username})"
+        )
+        db.add(item)
+        db.commit()
+        db.refresh(item)
+        imported.append({
+            "id": str(item.id),
+            "title": item.title,
+            "category": item.category,
+            "url": item.url,
+            "tags": item.tags or [],
+            "description": item.description or "",
+            "verifiedStatus": item.verified_status
+        })
+
+    return {
+        "username": username,
+        "imported_count": len(imported),
+        "items": imported
+    }
 
