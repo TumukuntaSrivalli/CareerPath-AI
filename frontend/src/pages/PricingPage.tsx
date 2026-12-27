@@ -175,12 +175,12 @@ export const PricingPage: React.FC = () => {
             style={{
               fontSize: '0.95rem',
               color: 'var(--text-secondary)',
-              maxWidth: '620px',
+              maxWidth: '640px',
               margin: '0 auto',
               lineHeight: 1.55
             }}
           >
-            Choose the plan that fits your ambition. Pro access unlocks immediately through our secure payment gateway.
+            All core tools — Resume Analyzer, Fresher Mode, PDF Export, Skill Matrix, and Interview Prep — are 100% free for students. Pro checkout below is a sandbox demo preview.
           </p>
         </div>
 

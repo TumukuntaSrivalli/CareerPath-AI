@@ -104,16 +104,11 @@ def evaluate_readability(text: str) -> Tuple[int, str]:
     score = min(10, max(4, int((len(found_headings) / len(standard_headings)) * 10)))
     return score, f"Detected standard structural headings: {', '.join(h.title() for h in found_headings)}."
 
-def analyze_resume_rule_based(resume_text: str, job_description: str = "", job_title: str = "Full-Stack Engineer") -> Dict[str, Any]:
+def analyze_resume_rule_based(resume_text: str, job_description: str = "", job_title: str = "Full-Stack Engineer", fresher_mode: bool = False) -> Dict[str, Any]:
     """
-    Rule-based explainable matching engine applying the exact documented rubric weights:
-    - skill_coverage: 30
-    - experience: 20
-    - projects: 15
-    - job_requirement_coverage: 15
-    - achievement_specificity: 10
-    - readability: 10
-    Total: 100
+    Rule-based explainable matching engine applying the documented rubric weights.
+    Standard mode: Skill 30, Experience 20, Projects 15, Requirements 15, Specificity 10, Readability 10.
+    Fresher mode:  Skill 30, Experience 10, Projects 25, Requirements 15, Specificity 10, Readability 10.
     """
     resume_skills = extract_skills(resume_text)
     
@@ -133,13 +128,18 @@ def analyze_resume_rule_based(resume_text: str, job_description: str = "", job_t
     skill_ratio = len(matched) / max(1, len(jd_skills))
     score_skill_coverage = int(round(skill_ratio * 30))
 
-    # 2. Experience (Weight 20)
-    score_experience, exp_summary = evaluate_experience(resume_text)
-
-    # 3. Projects (Weight 15)
-    project_indicators = ["github.com", "http", "demo", "project", "portfolio", "built", "created"]
+    # 2. Experience (Weight 20 standard, 10 fresher) & 3. Projects (Weight 15 standard, 25 fresher)
+    raw_exp, exp_summary = evaluate_experience(resume_text)
+    project_indicators = ["github.com", "http", "demo", "project", "portfolio", "built", "created", "hackathon", "capstone"]
     has_projects = sum(1 for ind in project_indicators if ind in resume_text.lower())
-    score_projects = min(15, max(5, int((has_projects / 4) * 15)))
+
+    if fresher_mode:
+        score_experience = min(10, max(5, int(round((raw_exp / 20) * 10))))
+        score_projects = min(25, max(8, int((has_projects / 4) * 25)))
+        exp_summary = f"Fresher Mode active (internships/academic weight). {exp_summary}"
+    else:
+        score_experience = raw_exp
+        score_projects = min(15, max(5, int((has_projects / 4) * 15)))
 
     # 4. Job Requirement Coverage (Weight 15)
     jd_words = [w.lower() for w in re.findall(r"\b[a-zA-Z]{4,}\b", effective_jd)]
@@ -180,7 +180,7 @@ def analyze_resume_rule_based(resume_text: str, job_description: str = "", job_t
             "resume_passage": metric_examples[0] if metric_examples else "Multiple bullet points use qualitative descriptions rather than metrics.",
             "job_requirement": "Hiring managers look for evidence of measurable contributions and scale.",
             "explanation": "Many bullet points describe responsibilities rather than quantified outcomes (e.g., % improvement, latency reduction, user count).",
-            "suggestion": "Adopt the Google X-Y-Z formula: 'Accomplished [X], as measured by [Y], by doing [Z]'. Use the Vikās Resume Editor to rephrase.",
+            "suggestion": "Adopt the Google X-Y-Z formula: 'Accomplished [X], as measured by [Y], by doing [Z]'. Use the CareerPath AI Resume Editor to rephrase.",
             "source": "rule-based",
             "confidence": 0.90
         })
@@ -239,8 +239,8 @@ def analyze_resume_rule_based(resume_text: str, job_description: str = "", job_t
         "explainable_match_estimate": total_estimate,
         "rubric_weights": {
             "skill_coverage": 30,
-            "experience": 20,
-            "projects": 15,
+            "experience": 10 if fresher_mode else 20,
+            "projects": 25 if fresher_mode else 15,
             "job_requirement_coverage": 15,
             "achievement_specificity": 10,
             "readability": 10

@@ -28,6 +28,7 @@ const AnalyzerApp = () => {
   const [jd, setJd] = useState('');
   const [jobTitle, setJobTitle] = useState('Full-Stack Engineer');
   const [consentToStore, setConsentToStore] = useState(false);
+  const [fresherMode, setFresherMode] = useState(true);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<any>(null);
@@ -80,7 +81,8 @@ const AnalyzerApp = () => {
         resume_text: uploadRes.data.preview_text,
         job_title: jobTitle,
         job_description: jd,
-        consent_to_store: consentToStore
+        consent_to_store: consentToStore,
+        fresher_mode: fresherMode
       });
 
       setResult(analyzeRes.data);
@@ -279,24 +281,87 @@ const AnalyzerApp = () => {
 
                 {/* Target JD Panel */}
                 <div className={`glass-panel ${styles.panel}`}>
-                  <div className={styles.panelHeader}>
-                    <Briefcase className={styles.icon} size={20} />
-                    <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-                      <h2>Target Job &amp; Role</h2>
-                      <button
-                        className="btn-secondary"
-                        style={{ padding: '5px 12px', fontSize: '0.78rem' }}
-                        onClick={() => {
-                          setJobTitle('Full-Stack Engineer');
-                          setJd(
-                            'Seeking a Full-Stack Developer with hands-on experience in Python, React, TypeScript, and SQL. You should be familiar with containerization using Docker, cloud microservices on AWS, and automated CI/CD pipelines. Strong track record of improving web performance and mentoring team members.'
-                          );
-                        }}
-                      >
-                        Insert Demo JD
-                      </button>
+                  <div className={styles.panelHeader} style={{ flexWrap: 'wrap', gap: '8px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Briefcase className={styles.icon} size={20} />
+                        <h2>Target Job &amp; Role</h2>
+                      </div>
+                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          style={{ padding: '4px 10px', fontSize: '0.72rem' }}
+                          onClick={() => {
+                            setFresherMode(true);
+                            setJobTitle('SDE Intern (Fresher)');
+                            setJd(
+                              'Looking for a Computer Science student or fresher for an SDE Intern role. Strong fundamentals in Python, JavaScript/React, SQL, Git, and REST APIs. Academic projects, hackathons, or open-source contributions on GitHub are highly valued.'
+                            );
+                          }}
+                        >
+                          SDE Intern JD
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          style={{ padding: '4px 10px', fontSize: '0.72rem' }}
+                          onClick={() => {
+                            setFresherMode(false);
+                            setJobTitle('Full-Stack Engineer');
+                            setJd(
+                              'Seeking a Full-Stack Developer with hands-on experience in Python, React, TypeScript, and SQL. Familiar with Docker, AWS, and automated CI/CD pipelines.'
+                            );
+                          }}
+                        >
+                          Full-Stack JD
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          style={{ padding: '4px 10px', fontSize: '0.72rem' }}
+                          onClick={() => {
+                            setFresherMode(true);
+                            setJobTitle('Data Analyst Intern');
+                            setJd(
+                              'Seeking a Data Analyst Intern skilled in SQL, Python, data analysis, visualization (Tableau/Power BI), and Excel to turn datasets into clear business insights.'
+                            );
+                          }}
+                        >
+                          Data Intern JD
+                        </button>
+                      </div>
                     </div>
                   </div>
+
+                  <label
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '10px',
+                      padding: '10px 14px',
+                      borderRadius: '10px',
+                      background: fresherMode ? 'var(--primary-subtle)' : 'var(--input-bg)',
+                      border: fresherMode ? '1px solid var(--primary-border)' : '1px solid var(--border-color)',
+                      marginBottom: '12px',
+                      cursor: 'pointer',
+                      fontSize: '0.82rem'
+                    }}
+                  >
+                    <div>
+                      <strong style={{ color: 'var(--text-primary)' }}>Student / Fresher Mode</strong>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
+                        Weights Projects &amp; Hackathons higher (25 pts) instead of full-time work tenure (10 pts).
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={fresherMode}
+                      onChange={(e) => setFresherMode(e.target.checked)}
+                      style={{ width: '18px', height: '18px', accentColor: 'var(--primary)', cursor: 'pointer' }}
+                    />
+                  </label>
 
                   <div style={{ marginBottom: '12px' }}>
                     <label style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)' }}>

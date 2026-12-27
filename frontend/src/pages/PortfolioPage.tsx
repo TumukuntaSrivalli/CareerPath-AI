@@ -4,6 +4,7 @@ import {
   FolderGit2, Globe, FileCode, CheckSquare, Sparkles 
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import { apiClient } from '../api';
 
 interface EvidenceItem {
   id: string;
@@ -51,6 +52,19 @@ export const PortfolioPage = () => {
     return saved ? JSON.parse(saved) : DEFAULT_EVIDENCE;
   });
 
+  useEffect(() => {
+    apiClient.get('/portfolio')
+      .then((res) => {
+        if (Array.isArray(res.data) && res.data.length > 0) {
+          setItems(res.data);
+          localStorage.setItem('careerpath_portfolio_items', JSON.stringify(res.data));
+        }
+      })
+      .catch(() => {
+        // Keep localStorage fallback if offline
+      });
+  }, []);
+
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -65,12 +79,11 @@ export const PortfolioPage = () => {
     localStorage.setItem('careerpath_portfolio_items', JSON.stringify(items));
   }, [items]);
 
-  const handleAddItem = (e: React.FormEvent) => {
+  const handleAddItem = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !url.trim()) return;
 
-    const newItem: EvidenceItem = {
-      id: Date.now().toString(),
+    const payload = {
       title: title.trim(),
       category: category,
       url: url.trim(),
@@ -79,7 +92,13 @@ export const PortfolioPage = () => {
       verifiedStatus: 'User-provided link'
     };
 
-    setItems([newItem, ...items]);
+    try {
+      const res = await apiClient.post('/portfolio', payload);
+      setItems([res.data, ...items]);
+    } catch {
+      const newItem: EvidenceItem = { id: Date.now().toString(), ...payload };
+      setItems([newItem, ...items]);
+    }
     setTitle('');
     setUrl('');
     setTagsInput('');
@@ -87,8 +106,15 @@ export const PortfolioPage = () => {
     setShowAddForm(false);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     setItems(items.filter((i) => i.id !== id));
+    if (/^\d+$/.test(id)) {
+      try {
+        await apiClient.delete(`/portfolio/${id}`);
+      } catch {
+        // Ignored if item only existed locally
+      }
+    }
   };
 
   const filteredItems = activeCategory === 'All' 

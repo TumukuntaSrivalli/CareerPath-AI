@@ -264,6 +264,39 @@ B.S. in Computer Science | State University | Graduated 2021
     URL.revokeObjectURL(url);
   };
 
+  const handleExportPdf = () => {
+    const printWin = window.open('', '_blank', 'width=850,height=1000');
+    if (!printWin) return;
+    const escapedHtml = fullResumeText
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/^# (.+)$/gm, '<h1 style="font-size:22px;margin:0 0 6px 0;color:#0f172a;">$1</h1>')
+      .replace(/^## (.+)$/gm, '<h2 style="font-size:13px;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1.5px solid #4f46e5;padding-bottom:3px;margin:16px 0 8px 0;color:#4f46e5;">$1</h2>')
+      .replace(/^### (.+)$/gm, '<h3 style="font-size:14px;margin:10px 0 4px 0;color:#0f172a;">$1</h3>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/^- (.+)$/gm, '<li style="margin-bottom:4px;">$1</li>')
+      .replace(/\n/g, '<br/>');
+
+    printWin.document.write(`
+      <!doctype html>
+      <html>
+        <head>
+          <title>${versionTitle || 'CareerPath AI Resume'}</title>
+          <style>
+            @page { margin: 0.6in; }
+            body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; line-height: 1.5; font-size: 12.5px; max-width: 760px; margin: 0 auto; }
+            li { margin-left: 18px; }
+          </style>
+        </head>
+        <body>${escapedHtml}</body>
+      </html>
+    `);
+    printWin.document.close();
+    printWin.focus();
+    setTimeout(() => printWin.print(), 250);
+  };
+
   const v1Obj = versions.find((v) => v.id === compareV1);
   const v2Obj = versions.find((v) => v.id === compareV2);
 
@@ -556,7 +589,10 @@ B.S. in Computer Science | State University | Graduated 2021
                   Live Markdown editor • Save versions to database or export directly
                 </span>
               </div>
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <button className="btn-secondary" onClick={handleExportPdf}>
+                  <Download size={14} /> Export PDF
+                </button>
                 <button className="btn-secondary" onClick={() => handleExport('txt')}>
                   <Download size={14} /> Export .TXT
                 </button>

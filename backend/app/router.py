@@ -6,7 +6,7 @@ import re
 import secrets
 
 from app.database import get_db
-from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile, User
+from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile, User, PortfolioItem
 from app.schemas import (
     ResumeUploadResponse, AnalyzeRequest, AnalyzeResponse,
     BulletRewriteRequest, BulletRewriteResponse,
@@ -511,7 +511,8 @@ async def analyze_resume(
         result = analyze_resume_rule_based(
             resume_text=resume_text,
             job_description=req.job_description or "",
-            job_title=req.job_title or "Full-Stack Engineer"
+            job_title=req.job_title or "Full-Stack Engineer",
+            fresher_mode=req.fresher_mode
         )
 
     # Save analysis record to DB
@@ -1078,4 +1079,78 @@ async def chat_advisor(payload: dict):
         )
 
     return {"reply": reply, "mode": "rule-based"}
+
+# 19. Portfolio Proof-of-Work Endpoints (DB-synced across devices)
+@api_router.get("/portfolio")
+def list_portfolio_items(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    current_user = _get_optional_user(authorization, db)
+    query = db.query(PortfolioItem)
+    if current_user:
+        query = query.filter(PortfolioItem.user_id == current_user.id)
+    rows = query.order_by(PortfolioItem.created_at.desc()).all()
+    return [
+        {
+            "id": str(r.id),
+            "title": r.title,
+            "category": r.category,
+            "url": r.url,
+            "tags": r.tags or [],
+            "description": r.description or "",
+            "verifiedStatus": r.verified_status or "User-provided link"
+        }
+        for r in rows
+    ]
+
+@api_router.post("/portfolio")
+def create_portfolio_item(
+    payload: dict,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    title = str(payload.get("title", "")).strip()
+    url = str(payload.get("url", "")).strip()
+    if not title or not url:
+        raise HTTPException(status_code=400, detail="Title and URL are required.")
+    current_user = _get_optional_user(authorization, db)
+    item = PortfolioItem(
+        user_id=current_user.id if current_user else None,
+        title=title,
+        category=str(payload.get("category", "Code Repository")),
+        url=url,
+        tags=payload.get("tags") or [],
+        description=str(payload.get("description", "")),
+        verified_status=str(payload.get("verifiedStatus", "User-provided link"))
+    )
+    db.add(item)
+    db.commit()
+    db.refresh(item)
+    return {
+        "id": str(item.id),
+        "title": item.title,
+        "category": item.category,
+        "url": item.url,
+        "tags": item.tags or [],
+        "description": item.description or "",
+        "verifiedStatus": item.verified_status
+    }
+
+@api_router.delete("/portfolio/{item_id}")
+def delete_portfolio_item(
+    item_id: int,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    current_user = _get_optional_user(authorization, db)
+    query = db.query(PortfolioItem).filter(PortfolioItem.id == item_id)
+    if current_user:
+        query = query.filter(PortfolioItem.user_id == current_user.id)
+    item = query.first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Portfolio item not found.")
+    db.delete(item)
+    db.commit()
+    return {"status": "success"}
 

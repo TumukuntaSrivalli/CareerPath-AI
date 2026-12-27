@@ -32,25 +32,25 @@ function App() {
         <Router>
           <div className="app-container">
             <Routes>
-              {/* Public Routes */}
+              {/* Public Routes (Try core tools without forced login) */}
               <Route path="/" element={<LandingPage />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/analyze" element={<AnalyzerApp />} />
               <Route path="/careers" element={<CareersPage />} />
               <Route path="/careers/:id" element={<CareerDetailPage />} />
+              <Route path="/skills" element={<SkillsPage />} />
+              <Route path="/roadmap" element={<RoadmapPage />} />
+              <Route path="/interview" element={<InterviewPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-              {/* Protected Routes (Accessible only after Login or Sign In) */}
+              {/* Protected Routes (Personal saved workspace) */}
               <Route path="/onboarding" element={<ProtectedRoute><CareerOnboardingPage /></ProtectedRoute>} />
               <Route path="/welcome" element={<ProtectedRoute><WelcomePage /></ProtectedRoute>} />
               <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
-              <Route path="/skills" element={<ProtectedRoute><SkillsPage /></ProtectedRoute>} />
-              <Route path="/roadmap" element={<ProtectedRoute><RoadmapPage /></ProtectedRoute>} />
-              <Route path="/interview" element={<ProtectedRoute><InterviewPage /></ProtectedRoute>} />
               <Route path="/editor" element={<ProtectedRoute><EditorPage /></ProtectedRoute>} />
               <Route path="/portfolio" element={<ProtectedRoute><PortfolioPage /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />

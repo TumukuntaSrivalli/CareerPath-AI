@@ -26,7 +26,7 @@ class Finding(BaseModel):
 class RubricBreakdown(BaseModel):
     skill_coverage: int = Field(..., ge=0, le=30)
     experience: int = Field(..., ge=0, le=20)
-    projects: int = Field(..., ge=0, le=15)
+    projects: int = Field(..., ge=0, le=25)
     job_requirement_coverage: int = Field(..., ge=0, le=15)
     achievement_specificity: int = Field(..., ge=0, le=10)
     readability: int = int(10)
@@ -50,6 +50,7 @@ class AnalyzeRequest(BaseModel):
     job_title: Optional[str] = "Full-Stack Engineer"
     job_description: Optional[str] = None
     consent_to_store: bool = False
+    fresher_mode: bool = False
 
 class AnalyzeResponse(BaseModel):
     id: Optional[int] = None

@@ -124,3 +124,16 @@ class InterviewAnswer(Base):
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
     session = relationship("InterviewSession", back_populates="answers")
+
+class PortfolioItem(Base):
+    __tablename__ = "portfolio_items"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
+    title = Column(String(255), nullable=False)
+    category = Column(String(80), default="Code Repository")
+    url = Column(String(500), nullable=False)
+    tags = Column(JSON, default=list)
+    description = Column(Text, default="")
+    verified_status = Column(String(100), default="User-provided link")
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
