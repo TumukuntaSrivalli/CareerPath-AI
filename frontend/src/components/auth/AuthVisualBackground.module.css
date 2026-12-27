@@ -79,8 +79,8 @@
   margin-top: -80px;
   margin-left: -80px;
   border-radius: 50%;
-  border: 1.5px dashed var(--lime-border);
-  box-shadow: 0 0 50px rgba(215, 250, 117, 0.15), inset 0 0 30px rgba(215, 250, 117, 0.1);
+  border: 1.5px dashed var(--primary-border);
+  box-shadow: 0 0 50px rgba(99, 102, 241, 0.2), inset 0 0 30px rgba(52, 211, 153, 0.12);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -105,7 +105,7 @@
   width: 240px;
   height: 240px;
   border-radius: 50%;
-  border: 1px solid rgba(215, 250, 117, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.25);
   animation: spinOuterRing 20s linear infinite;
 }
 
@@ -114,7 +114,7 @@
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  border: 1px dashed rgba(215, 250, 117, 0.25);
+  border: 1px dashed rgba(52, 211, 153, 0.3);
   animation: spinOuterRing 15s linear infinite reverse;
 }
 
@@ -126,7 +126,7 @@
 .coreBrandTitle {
   font-size: 0.85rem;
   font-weight: 800;
-  color: var(--lime);
+  color: var(--primary);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -160,8 +160,8 @@
 }
 
 .careerCard3D:hover {
-  border-color: var(--lime);
-  box-shadow: 0 20px 48px rgba(215, 250, 117, 0.22);
+  border-color: var(--primary);
+  box-shadow: 0 20px 48px rgba(99, 102, 241, 0.24);
 }
 
 .cardHeaderImg {
@@ -198,9 +198,9 @@
   left: 10px;
   padding: 4px 10px;
   border-radius: 100px;
-  background: rgba(18, 25, 21, 0.85);
-  border: 1px solid var(--lime-border);
-  color: var(--lime);
+  background: rgba(11, 15, 25, 0.88);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   font-size: 0.68rem;
   font-weight: 700;
   display: flex;
@@ -210,8 +210,8 @@
 }
 
 [data-theme="light"] .cardCategoryBadge {
-  background: rgba(255, 255, 255, 0.9);
-  color: #17221E;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary);
 }
 
 .cardBody {
@@ -247,14 +247,10 @@
 .cardStat {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--lime);
+  color: var(--success);
   display: flex;
   align-items: center;
   gap: 4px;
-}
-
-[data-theme="light"] .cardStat {
-  color: #17221E;
 }
 
 .cardIndicator {
@@ -269,13 +265,13 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(18, 25, 21, 0.65) 0%, rgba(18, 25, 21, 0.85) 100%);
+  background: radial-gradient(circle at center, rgba(11, 15, 25, 0.65) 0%, rgba(11, 15, 25, 0.86) 100%);
   pointer-events: none;
   z-index: 1;
 }
 
 [data-theme="light"] .contrastMask {
-  background: radial-gradient(circle at center, rgba(245, 247, 243, 0.6) 0%, rgba(245, 247, 243, 0.82) 100%);
+  background: radial-gradient(circle at center, rgba(248, 250, 252, 0.65) 0%, rgba(248, 250, 252, 0.88) 100%);
 }
 
 /* Floating Particle Elements */
@@ -290,7 +286,7 @@
 .floatingParticle {
   position: absolute;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--primary);
   opacity: 0.25;
   filter: blur(1px);
   animation: floatUpward 14s infinite linear;

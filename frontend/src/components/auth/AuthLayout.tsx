@@ -55,11 +55,11 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
 
           <div className={styles.footerTrust}>
             <div className={styles.footerTrustItem}>
-              <ShieldCheck size={13} color="var(--lime)" />
+              <ShieldCheck size={13} color="var(--success)" />
               <span>FIPS PBKDF2 Encrypted</span>
             </div>
             <div className={styles.footerTrustItem}>
-              <Lock size={13} color="var(--lime)" />
+              <Lock size={13} color="var(--primary)" />
               <span>Zero-Plaintext Policy</span>
             </div>
           </div>

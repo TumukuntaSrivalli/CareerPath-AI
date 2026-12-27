@@ -305,7 +305,7 @@ export const SignupPage: React.FC = () => {
                             ? 'var(--danger)'
                             : strengthScore <= 4
                             ? 'var(--warning)'
-                            : 'var(--lime)'
+                            : 'var(--success)'
                           : 'var(--border-color)'
                     }}
                   />
@@ -391,8 +391,8 @@ export const SignupPage: React.FC = () => {
               disabled={isSubmitting}
             />
             <span>
-              I agree to the <span style={{ color: 'var(--lime)', fontWeight: 600 }}>Terms of Service</span> and{' '}
-              <span style={{ color: 'var(--lime)', fontWeight: 600 }}>Privacy Policy</span>.
+              I agree to the <span style={{ color: 'var(--primary)', fontWeight: 600 }}>Terms of Service</span> and{' '}
+              <span style={{ color: 'var(--primary)', fontWeight: 600 }}>Privacy Policy</span>.
             </span>
           </label>
           {errors.terms && <span className={styles.errorText}>{errors.terms}</span>}
