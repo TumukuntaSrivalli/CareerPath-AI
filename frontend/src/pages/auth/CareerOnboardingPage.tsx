@@ -338,7 +338,7 @@ export const CareerOnboardingPage: React.FC = () => {
                   type="text"
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  placeholder="e.g. Srivalli Tumukunta"
+                  placeholder="e.g. Alex Morgan"
                   className={`${formStyles.inputField} ${errors.fullName ? formStyles.inputFieldError : ''}`}
                 />
                 <User size={16} className={formStyles.inputIcon} />

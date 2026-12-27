@@ -211,7 +211,7 @@ export const PortfolioPage = () => {
               type="text"
               value={githubUsername}
               onChange={(e) => setGithubUsername(e.target.value)}
-              placeholder="GitHub username (e.g. TumukuntaSrivalli)"
+              placeholder="GitHub username (e.g. octocat)"
               style={{
                 flex: 1,
                 padding: '10px 14px',

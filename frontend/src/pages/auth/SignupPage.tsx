@@ -211,7 +211,7 @@ export const SignupPage: React.FC = () => {
                 }
               }}
               onBlur={() => handleBlur('fullName')}
-              placeholder="e.g. Srivalli Tumukunta"
+              placeholder="e.g. Alex Morgan"
               className={`${styles.inputField} ${errors.fullName ? styles.inputFieldError : ''}`}
               disabled={isSubmitting}
             />

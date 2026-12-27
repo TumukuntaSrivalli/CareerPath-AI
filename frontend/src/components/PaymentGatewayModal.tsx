@@ -40,8 +40,8 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   const [showSummaryDetailsMobile, setShowSummaryDetailsMobile] = useState(false);
   
   // Customer details
-  const [customerName, setCustomerName] = useState(user?.full_name || 'Srivalli');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || 'srivalli@gmail.com');
+  const [customerName, setCustomerName] = useState(user?.full_name || 'Alex Morgan');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || 'alex@example.com');
 
   useEffect(() => {
     if (user?.full_name) {
@@ -57,10 +57,10 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
   const [cardExpiry, setCardExpiry] = useState('12/28');
   const [cardCvv, setCardCvv] = useState('888');
-  const [nameOnCard, setNameOnCard] = useState(user?.full_name || 'Srivalli');
+  const [nameOnCard, setNameOnCard] = useState(user?.full_name || 'Alex Morgan');
 
   // UPI fields
-  const [upiId, setUpiId] = useState('srivalli@okaxis');
+  const [upiId, setUpiId] = useState('alex@okaxis');
   const [upiVerified, setUpiVerified] = useState(false);
 
   // Net banking
