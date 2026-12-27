@@ -191,8 +191,9 @@ export const LoginPage: React.FC = () => {
           type="button"
           className={styles.oauthBtn}
           onClick={() => {
-            // Demonstration fallback notification
-            alert('Google Single Sign-On is configured for corporate workspace accounts. Please sign in with your email and password.');
+            setErrors({
+              general: 'Google SSO requires workspace OAuth credentials. Please sign in or create an account with your email and password.'
+            });
           }}
         >
           <svg width="18" height="18" viewBox="0 0 24 24">

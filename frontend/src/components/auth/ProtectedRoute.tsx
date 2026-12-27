@@ -30,14 +30,14 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
             width: 56,
             height: 56,
             borderRadius: '50%',
-            border: '2px solid var(--lime-border)',
+            border: '2px solid var(--primary-border)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             background: 'var(--bg-subtle)'
           }}
         >
-          <Sparkles size={24} color="var(--lime)" />
+          <Sparkles size={24} color="var(--primary)" />
         </div>
         <div
           style={{
