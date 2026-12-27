@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Sparkles,
   ArrowRight,
@@ -24,8 +26,11 @@ import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import { useTheme } from '../context/ThemeContext';
 import Navbar from '../components/Navbar';
 import BrandLogo from '../components/BrandLogo';
+import { useInView } from '../hooks/useInView';
 import styles from './LandingPage.module.css';
 import 'react-circular-progressbar/dist/styles.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 // 8 Career Cards Data for Section 5
 const EIGHT_CAREERS = [
@@ -236,15 +241,57 @@ const LandingPage = () => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const [activeStage, setActiveStage] = useState(0);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const { ref: careersObserverRef, isInView: careersInView } = useInView<HTMLElement>({ threshold: 0.1 });
+
+  // GSAP + ScrollTrigger scroll-based timelines
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.gsap-step-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.gsap-steps-grid',
+          start: 'top 85%',
+          once: true
+        }
+      });
+
+      gsap.from('.gsap-career-card', {
+        y: 24,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.gsap-careers-grid',
+          start: 'top 85%',
+          once: true
+        }
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className={styles.container}>
+    <div ref={pageRef} className={styles.container}>
       <Navbar />
 
       <main className={styles.main}>
         {/* ── 1. HERO SECTION ── */}
         <section className={styles.heroGrid}>
-          <div className={styles.heroLeft}>
+          <motion.div
+            className={styles.heroLeft}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+          >
             <div className={styles.heroBadge}>
               <Sparkles size={13} /> Your Personal AI Career Companion
             </div>
@@ -289,7 +336,7 @@ const LandingPage = () => {
                 <span>Career roadmaps</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Depth Visual */}
           <div className={styles.heroRight}>
@@ -359,7 +406,7 @@ const LandingPage = () => {
                 <Compass size={22} style={{ color: 'var(--violet)' }} />
                 <div>
                   <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                    Dishā Roadmap
+                    Career Roadmap
                   </div>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
                     2 of 5 Milestones Completed
@@ -449,43 +496,46 @@ const LandingPage = () => {
             </p>
           </div>
 
-          <div className={styles.stepsGrid}>
-            <div className={styles.stepCard}>
+          <div className={`${styles.stepsGrid} gsap-steps-grid`}>
+            <motion.div whileHover={{ y: -4 }} className={`${styles.stepCard} gsap-step-card`}>
               <div className={styles.stepNumber}>01</div>
               <h3 className={styles.stepTitle}>Upload Resume</h3>
               <p className={styles.stepDesc}>
                 Drop your digital PDF, DOCX, or text file. Text is parsed safely with zero untrusted directive execution.
               </p>
-            </div>
+            </motion.div>
 
-            <div className={styles.stepCard}>
+            <motion.div whileHover={{ y: -4 }} className={`${styles.stepCard} gsap-step-card`}>
               <div className={styles.stepNumber}>02</div>
               <h3 className={styles.stepTitle}>Choose Target Role</h3>
               <p className={styles.stepDesc}>
                 Select from 9 tech specializations or paste a custom job posting to anchor your evaluation.
               </p>
-            </div>
+            </motion.div>
 
-            <div className={styles.stepCard}>
+            <motion.div whileHover={{ y: -4 }} className={`${styles.stepCard} gsap-step-card`}>
               <div className={styles.stepNumber}>03</div>
               <h3 className={styles.stepTitle}>See Strengths &amp; Gaps</h3>
               <p className={styles.stepDesc}>
                 Review explainable match scores broken down across skill coverage, experience, and quantitative metrics.
               </p>
-            </div>
+            </motion.div>
 
-            <div className={styles.stepCard}>
+            <motion.div whileHover={{ y: -4 }} className={`${styles.stepCard} gsap-step-card`}>
               <div className={styles.stepNumber}>04</div>
               <h3 className={styles.stepTitle}>Follow Guided Plan</h3>
               <p className={styles.stepDesc}>
                 Rephrase weak bullet points in the editor, practice technical interview questions, and build portfolio proof.
               </p>
-            </div>
+            </motion.div>
           </div>
         </section>
 
-        {/* ── 5. EIGHT CAREER CARDS ── */}
-        <section className={styles.careersSection}>
+        {/* ── 5. EIGHT CAREER CARDS (Intersection Observer + GSAP ScrollTrigger) ── */}
+        <section
+          ref={careersObserverRef}
+          className={`${styles.careersSection} reveal-section ${careersInView ? 'reveal-visible' : ''}`}
+        >
           <div className={styles.sectionHeader}>
             <div className={styles.sectionBadge}>Career Exploration Paths</div>
             <h2 className={styles.sectionTitle}>
@@ -496,9 +546,14 @@ const LandingPage = () => {
             </p>
           </div>
 
-          <div className={styles.careerGrid}>
+          <div className={`${styles.careerGrid} gsap-careers-grid`}>
             {EIGHT_CAREERS.map((career) => (
-              <div key={career.id} className={styles.careerCard}>
+              <motion.div
+                key={career.id}
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                className={`${styles.careerCard} gsap-career-card`}
+              >
                 <div>
                   <div className={styles.careerTop}>
                     <div className={styles.careerIcon}>
@@ -507,7 +562,6 @@ const LandingPage = () => {
                     <span className={styles.careerLevel}>{career.level}</span>
                   </div>
                   <h3 className={styles.careerTitle}>{career.title}</h3>
-                  {career.devanagari && <div className={`${styles.careerDevanagari}`}>{career.devanagari}</div>}
                   <p className={styles.careerDesc}>{career.desc}</p>
                   <div className={styles.careerSkills}>
                     {career.skills.map((s) => (
@@ -522,7 +576,7 @@ const LandingPage = () => {
                 >
                   Explore Path <ChevronRight size={14} />
                 </button>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
