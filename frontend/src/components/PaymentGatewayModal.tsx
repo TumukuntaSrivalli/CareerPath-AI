@@ -74,6 +74,15 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   const basePrice = billingCycle === 'monthly' ? 12 : 99;
   const savingsText = billingCycle === 'annual' ? 'Save 30% ($45/yr saved)' : null;
 
+  const handlePay = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage('');
+    setStatus('processing');
+
+    try {
+      setProcessingMessage('Processing demo checkout...');
+      await new Promise((r) => setTimeout(r, 700));
+
       const payload = {
         plan: 'pro',
         billing_cycle: billingCycle,
