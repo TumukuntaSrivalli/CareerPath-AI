@@ -64,5 +64,3 @@ npm install
 npm run dev
 ```
 > App: `http://localhost:5173`
-
-*(Windows users can also double-click `start_backend.bat` and `start_frontend.bat`.)*
