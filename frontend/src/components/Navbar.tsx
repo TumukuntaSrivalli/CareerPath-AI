@@ -157,15 +157,17 @@ export const Navbar: React.FC = () => {
             Home
           </NavLink>
 
-          {/* Dashboard */}
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
-            }
-          >
-            Dashboard
-          </NavLink>
+          {/* Dashboard (shown when signed in) */}
+          {isAuthenticated && (
+            <NavLink
+              to="/dashboard"
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+              }
+            >
+              Dashboard
+            </NavLink>
+          )}
 
           {/* Career Tools Dropdown */}
           <div className={styles.navItemWrapper} ref={careerToolsRef}>
@@ -424,15 +426,17 @@ export const Navbar: React.FC = () => {
             Home
           </NavLink>
 
-          <NavLink
-            to="/dashboard"
-            onClick={() => setMobileOpen(false)}
-            className={({ isActive }) =>
-              `${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`
-            }
-          >
-            Dashboard
-          </NavLink>
+          {isAuthenticated && (
+            <NavLink
+              to="/dashboard"
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                `${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`
+              }
+            >
+              Dashboard
+            </NavLink>
+          )}
 
           {/* Career Tools Accordion */}
           <button

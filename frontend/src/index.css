@@ -110,8 +110,8 @@
   --bg-subtle: rgba(39, 55, 46, 0.05);
 
   --text-primary: #1D2824;          /* Primary text */
-  --text-secondary: #81908A;        /* Secondary text */
-  --text-muted: #9EAAA2;
+  --text-secondary: #43524B;        /* Secondary text (high contrast) */
+  --text-muted: #5C6B64;            /* Muted text (WCAG AA compliant) */
 
   --sidebar-bg: #17221E;            /* Dark forest sidebar */
   --sidebar-text: #E7EEE8;

@@ -66,6 +66,3 @@ npm run dev
 
 ---
 
-## 📄 License
-
-Distributed under the **MIT License**. Built with dedication for modern software engineers, students, and career explorers.

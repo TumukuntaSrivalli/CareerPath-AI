@@ -21,7 +21,6 @@ import CareerOnboardingPage from './pages/auth/CareerOnboardingPage';
 import WelcomePage from './pages/auth/WelcomePage';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import Chatbot from './components/Chatbot';
-import CustomCursor from './components/CustomCursor';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import './index.css';
@@ -32,12 +31,14 @@ function App() {
       <AuthProvider>
         <Router>
           <div className="app-container">
-            <CustomCursor />
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={<LandingPage />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/analyze" element={<AnalyzerApp />} />
+              <Route path="/careers" element={<CareersPage />} />
+              <Route path="/careers/:id" element={<CareerDetailPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -47,9 +48,6 @@ function App() {
               <Route path="/onboarding" element={<ProtectedRoute><CareerOnboardingPage /></ProtectedRoute>} />
               <Route path="/welcome" element={<ProtectedRoute><WelcomePage /></ProtectedRoute>} />
               <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
-              <Route path="/analyze" element={<ProtectedRoute><AnalyzerApp /></ProtectedRoute>} />
-              <Route path="/careers" element={<ProtectedRoute><CareersPage /></ProtectedRoute>} />
-              <Route path="/careers/:id" element={<ProtectedRoute><CareerDetailPage /></ProtectedRoute>} />
               <Route path="/skills" element={<ProtectedRoute><SkillsPage /></ProtectedRoute>} />
               <Route path="/roadmap" element={<ProtectedRoute><RoadmapPage /></ProtectedRoute>} />
               <Route path="/interview" element={<ProtectedRoute><InterviewPage /></ProtectedRoute>} />

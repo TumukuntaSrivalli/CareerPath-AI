@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MessageSquare, X, Send, Bot, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { apiClient } from '../api';
 import styles from './Chatbot.module.css';
 
 interface Message {
@@ -25,26 +26,20 @@ const Chatbot = () => {
   ]);
   const [input, setInput] = useState('');
 
-  const sendCustom = (text: string) => {
+  const sendCustom = async (text: string) => {
     if (!text.trim()) return;
 
     setMessages(prev => [...prev, { sender: 'user', text }]);
     setInput('');
 
-    // AI Response Simulation
-    setTimeout(() => {
-      let reply = 'That is an excellent question! Focus on using the Google "X-Y-Z formula": Accomplished [X], as measured by [Y], by doing [Z]. This guarantees quantifiable proof that both recruiters and ATS algorithms favor.';
-      const lower = text.toLowerCase();
-      if (lower.includes('ats')) {
-        reply = 'To boost your ATS score: 1) Align exact keywords from the target JD in your Skills and Experience sections, 2) Keep standard section titles like "Experience", and 3) Avoid tables, text boxes, or dual-column layouts.';
-      } else if (lower.includes('skill')) {
-        reply = 'Target the "Critical" priority gaps identified in your report first. Gaining proficiency in just 2-3 key missing skills often lifts ATS match percentage by 15-25%.';
-      } else if (lower.includes('recruiter') || lower.includes('6-second')) {
-        reply = 'Human recruiters immediately search for your recent Job Title, relevant tech stack keywords, and recognizable impact numbers in the top half of your first page.';
-      }
-
-      setMessages(prev => [...prev, { sender: 'ai', text: reply }]);
-    }, 800);
+    try {
+      const res = await apiClient.post('/chat', { message: text });
+      setMessages(prev => [...prev, { sender: 'ai', text: res.data.reply }]);
+    } catch {
+      const fallback =
+        'Focus on using the Google X-Y-Z formula: Accomplished [X], as measured by [Y], by doing [Z]. Upload your resume on /analyze to inspect your 100-point rubric breakdown.';
+      setMessages(prev => [...prev, { sender: 'ai', text: fallback }]);
+    }
   };
 
   const handleSend = () => {
@@ -79,7 +74,7 @@ const Chatbot = () => {
                 <div>
                   <div className={styles.headerTitle}>AI Career Advisor</div>
                   <div className={styles.statusIndicator}>
-                    <span className={styles.statusDot} /> Online • Gemini Intelligence
+                    <span className={styles.statusDot} /> Online • CareerPath Advisor
                   </div>
                 </div>
               </div>

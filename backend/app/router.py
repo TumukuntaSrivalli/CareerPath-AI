@@ -27,6 +27,14 @@ from app.careers_data import CAREER_ROLES, ROADMAP_PHASES, SAMPLE_DEMO_DATA, LEA
 
 api_router = APIRouter(prefix="/api")
 
+def _get_optional_user(authorization: Optional[str], db: Session) -> Optional[User]:
+    """Return authenticated User when a valid Bearer token is provided, else None."""
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split("Bearer ")[1].strip()
+        if token:
+            return db.query(User).filter(User.auth_token == token).first()
+    return None
+
 # 1. Health check
 @api_router.get("/health")
 def get_health():
@@ -466,8 +474,10 @@ async def upload_resume(
 @api_router.post("/analyze", response_model=AnalyzeResponse)
 async def analyze_resume(
     req: AnalyzeRequest,
+    authorization: Optional[str] = Header(None),
     db: Session = Depends(get_db)
 ):
+    current_user = _get_optional_user(authorization, db)
     resume_text = ""
     resume_id = req.resume_id
 
@@ -506,6 +516,7 @@ async def analyze_resume(
 
     # Save analysis record to DB
     analysis_record = Analysis(
+        user_id=current_user.id if current_user else None,
         resume_id=resume_id,
         job_title=req.job_title,
         job_description=req.job_description,
@@ -526,8 +537,15 @@ async def analyze_resume(
 
 # 4. List past analyses
 @api_router.get("/analyses")
-def list_analyses(db: Session = Depends(get_db)):
-    rows = db.query(Analysis).order_by(Analysis.created_at.desc()).limit(20).all()
+def list_analyses(
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    current_user = _get_optional_user(authorization, db)
+    query = db.query(Analysis)
+    if current_user:
+        query = query.filter(Analysis.user_id == current_user.id)
+    rows = query.order_by(Analysis.created_at.desc()).limit(20).all()
     out = []
     for r in rows:
         out.append({
@@ -796,15 +814,28 @@ def get_demo_analysis():
 
 # 15. Resume Versioning CRUD & Comparison
 @api_router.get("/versions", response_model=List[VersionResponse])
-def list_versions(resume_id: Optional[int] = None, db: Session = Depends(get_db)):
+def list_versions(
+    resume_id: Optional[int] = None,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    current_user = _get_optional_user(authorization, db)
     query = db.query(ResumeVersion)
+    if current_user:
+        query = query.filter(ResumeVersion.user_id == current_user.id)
     if resume_id:
         query = query.filter(ResumeVersion.resume_id == resume_id)
     return query.order_by(ResumeVersion.created_at.desc()).all()
 
 @api_router.post("/versions", response_model=VersionResponse)
-def create_version(req: VersionCreateRequest, db: Session = Depends(get_db)):
+def create_version(
+    req: VersionCreateRequest,
+    authorization: Optional[str] = Header(None),
+    db: Session = Depends(get_db)
+):
+    current_user = _get_optional_user(authorization, db)
     v = ResumeVersion(
+        user_id=current_user.id if current_user else None,
         resume_id=req.resume_id,
         title=req.title,
         target_role=req.target_role or "Full-Stack Engineer",
@@ -1005,4 +1036,46 @@ def simulate_score(current_score: int = Form(...), added_skills: str = Form(...)
         "skills_applied": skills_list,
         "disclaimer": "SIMULATION ONLY — Hypothetical calculation, not an official ATS score."
     }
+
+# 18. AI Career Advisor Chat Endpoint
+@api_router.post("/chat")
+async def chat_advisor(payload: dict):
+    message = str(payload.get("message", "")).strip()
+    if not message:
+        raise HTTPException(status_code=400, detail="Message cannot be empty.")
+
+    lower = message.lower()
+    if "ats" in lower or "score" in lower or "match" in lower:
+        reply = (
+            "Your match score is calculated across 6 transparent rubric pillars: "
+            "Skill Coverage (30 pts), Experience (20 pts), Projects (15 pts), "
+            "Job Requirements (15 pts), Achievement Specificity (10 pts), and Readability (10 pts). "
+            "Upload your resume on /analyze and paste a target job description to see exact skill gaps."
+        )
+    elif "bullet" in lower or "rewrite" in lower or "star" in lower or "xyz" in lower:
+        reply = (
+            "Use the Google X-Y-Z formula: 'Accomplished [X], as measured by [Y], by doing [Z]'. "
+            "Open the Resume Editor (/editor) and click 'AI Rewrite Bullet' to turn passive tasks into quantified impact statements."
+        )
+    elif "skill" in lower or "learn" in lower or "roadmap" in lower:
+        reply = (
+            "Focus first on High-importance missing skills shown in your Resume Analyzer report. "
+            "You can track mastery and attach GitHub proof links in Skill Development (/skills) or follow the 7-Phase Roadmap (/roadmap)."
+        )
+    elif "interview" in lower or "mock" in lower or "question" in lower:
+        reply = (
+            "Head to Interview Prep (/interview), pick your target role and seniority level, and generate custom technical + behavioral prompts. "
+            "Every answer is graded on Structure/Clarity, Technical Specificity, and Metric Evidence."
+        )
+    elif "6-second" in lower or "recruiter" in lower:
+        reply = (
+            "During a 6-second scan, recruiters check the top half of page 1 for: target role alignment, core tech stack keywords, and measurable outcomes (%, ms, revenue, or user scale)."
+        )
+    else:
+        reply = (
+            "I can help you improve your 100-point rubric score, rewrite resume bullets using the X-Y-Z formula, prioritize missing skills, or prepare for STAR interviews. "
+            "Try asking about 'rubric score', 'bullet points', 'missing skills', or 'interview prep'."
+        )
+
+    return {"reply": reply, "mode": "rule-based"}
 

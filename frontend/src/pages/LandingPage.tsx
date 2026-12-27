@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Sparkles,
@@ -770,30 +770,30 @@ const LandingPage = () => {
           <div className={styles.footerCol}>
             <h5>Explore</h5>
             <ul>
-              <li><a href="/analyze">Resume Analyzer</a></li>
-              <li><a href="/careers">Career Paths</a></li>
-              <li><a href="/skills">Skill Gap Matrix</a></li>
-              <li><a href="/roadmap">Learning Roadmap</a></li>
+              <li><Link to="/analyze">Resume Analyzer</Link></li>
+              <li><Link to="/careers">Career Paths</Link></li>
+              <li><Link to="/skills">Skill Gap Matrix</Link></li>
+              <li><Link to="/roadmap">Learning Roadmap</Link></li>
             </ul>
           </div>
 
           <div className={styles.footerCol}>
             <h5>Practice &amp; Proof</h5>
             <ul>
-              <li><a href="/interview">Interview Simulator</a></li>
-              <li><a href="/editor">AI Resume Editor</a></li>
-              <li><a href="/portfolio">Proof-of-Skills</a></li>
-              <li><a href="/settings">Settings &amp; Data Control</a></li>
+              <li><Link to="/interview">Interview Simulator</Link></li>
+              <li><Link to="/editor">AI Resume Editor</Link></li>
+              <li><Link to="/portfolio">Proof-of-Skills</Link></li>
+              <li><Link to="/settings">Settings &amp; Data Control</Link></li>
             </ul>
           </div>
 
           <div className={styles.footerCol}>
             <h5>Transparency</h5>
             <ul>
-              <li><a href="/about">About</a></li>
-              <li><a href="/about">Rubric Methodology</a></li>
-              <li><a href="/about#privacy">Privacy &amp; Data Retention</a></li>
-              <li><a href="/about#terms">Terms of Service</a></li>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/about">Rubric Methodology</Link></li>
+              <li><Link to="/about">Privacy &amp; Data Retention</Link></li>
+              <li><Link to="/pricing">Pricing &amp; Plans</Link></li>
               <li><a href="mailto:support@careerpathai.local">Contact Support</a></li>
             </ul>
           </div>

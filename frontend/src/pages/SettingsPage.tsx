@@ -47,8 +47,8 @@ export const SettingsPage = () => {
       version: '1.0.0',
       theme_preference: theme,
       analyses_history: analyses,
-      portfolio_items: JSON.parse(localStorage.getItem('kaushal_portfolio_items') || '[]'),
-      custom_skills: JSON.parse(localStorage.getItem('kaushal_skills_custom') || '[]'),
+      portfolio_items: JSON.parse(localStorage.getItem('careerpath_portfolio_items') || localStorage.getItem('kaushal_portfolio_items') || '[]'),
+      custom_skills: JSON.parse(localStorage.getItem('careerpath_skills_custom') || localStorage.getItem('kaushal_skills_custom') || '[]'),
       rule_engine_weights: {
         skill_coverage: 30,
         experience: 20,
@@ -69,6 +69,9 @@ export const SettingsPage = () => {
   };
 
   const handleClearAllData = () => {
+    localStorage.removeItem('careerpath_portfolio_items');
+    localStorage.removeItem('careerpath_skills_custom');
+    localStorage.removeItem('careerpath_current_analysis');
     localStorage.removeItem('kaushal_portfolio_items');
     localStorage.removeItem('kaushal_skills_custom');
     localStorage.removeItem('kaushal_current_analysis');

@@ -47,7 +47,7 @@ const DEFAULT_EVIDENCE: EvidenceItem[] = [
 
 export const PortfolioPage = () => {
   const [items, setItems] = useState<EvidenceItem[]>(() => {
-    const saved = localStorage.getItem('kaushal_portfolio_items');
+    const saved = localStorage.getItem('careerpath_portfolio_items') || localStorage.getItem('kaushal_portfolio_items');
     return saved ? JSON.parse(saved) : DEFAULT_EVIDENCE;
   });
 
@@ -62,7 +62,7 @@ export const PortfolioPage = () => {
   const [description, setDescription] = useState('');
 
   useEffect(() => {
-    localStorage.setItem('kaushal_portfolio_items', JSON.stringify(items));
+    localStorage.setItem('careerpath_portfolio_items', JSON.stringify(items));
   }, [items]);
 
   const handleAddItem = (e: React.FormEvent) => {
