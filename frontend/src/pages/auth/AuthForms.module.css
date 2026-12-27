@@ -48,19 +48,14 @@
 }
 
 .inputField:focus {
-  border-color: var(--lime);
-  box-shadow: 0 0 0 3px var(--lime-subtle);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-subtle);
   background-color: var(--bg-surface);
 }
 
 .inputField:focus + .inputIcon,
 .inputWrapper:focus-within .inputIcon {
-  color: var(--lime);
-}
-
-[data-theme="light"] .inputField:focus + .inputIcon,
-[data-theme="light"] .inputWrapper:focus-within .inputIcon {
-  color: #17221E;
+  color: var(--primary);
 }
 
 .inputFieldError {
@@ -175,12 +170,8 @@
 }
 
 .checkItemValid {
-  color: var(--lime);
+  color: var(--success);
   font-weight: 600;
-}
-
-[data-theme="light"] .checkItemValid {
-  color: #15803D;
 }
 
 /* Checkbox */
@@ -196,7 +187,7 @@
 }
 
 .checkboxInput {
-  accent-color: var(--lime);
+  accent-color: var(--primary);
   width: 16px;
   height: 16px;
   margin-top: 2px;
@@ -225,10 +216,6 @@
   background: var(--success-subtle);
   border: 1px solid var(--success-border);
   color: var(--success);
-}
-
-[data-theme="light"] .alertSuccess {
-  color: #17221E;
 }
 
 /* Buttons */

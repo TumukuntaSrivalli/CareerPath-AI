@@ -32,14 +32,14 @@ function App() {
         <Router>
           <div className="app-container">
             <Routes>
-              {/* Public Authentication Routes (Entry Gate) */}
+              {/* Public Home & Authentication Routes */}
+              <Route path="/" element={<LandingPage />} />
               <Route path="/signup" element={<SignupPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-              {/* Protected Website Routes (Accessible only after Sign Up / Sign In) */}
-              <Route path="/" element={<ProtectedRoute><LandingPage /></ProtectedRoute>} />
+              {/* Protected Website Routes (Clicking any feature requires Sign Up / Sign In) */}
               <Route path="/onboarding" element={<ProtectedRoute><CareerOnboardingPage /></ProtectedRoute>} />
               <Route path="/welcome" element={<ProtectedRoute><WelcomePage /></ProtectedRoute>} />
               <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />

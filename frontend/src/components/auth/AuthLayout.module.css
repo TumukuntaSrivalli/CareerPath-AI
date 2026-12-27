@@ -42,13 +42,8 @@
 }
 
 .authNavBack:hover {
-  color: var(--lime);
-  border-color: var(--lime-border);
-}
-
-[data-theme="light"] .authNavBack:hover {
-  color: #17221E;
-  border-color: #17221E;
+  color: var(--primary);
+  border-color: var(--primary-border);
 }
 
 .mainContent {
@@ -69,7 +64,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-lg);
   padding: 40px;
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -104,17 +99,12 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--lime);
-  background: var(--lime-subtle);
-  border: 1px solid var(--lime-border);
+  color: var(--primary);
+  background: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
   padding: 4px 12px;
   border-radius: 100px;
   margin-bottom: 12px;
-}
-
-[data-theme="light"] .formTagline {
-  color: #17221E;
-  background: #EAF0E6;
 }
 
 .formTitle {
