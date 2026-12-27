@@ -12,7 +12,6 @@ import {
   MessageSquare,
   Edit3,
   Award,
-  Layers,
   RotateCcw,
   Zap
 } from 'lucide-react';
