@@ -2,9 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, H
 from sqlalchemy.orm import Session
 from typing import List, Optional
 import datetime
+import logging
 import re
 import secrets
 import httpx
+
+logger = logging.getLogger("careerpath_ai")
 
 from app.database import get_db
 from app.models import Resume, Analysis, ResumeVersion, LearningProgress, InterviewSession, InterviewAnswer, CareerProfile, User, PortfolioItem
@@ -142,47 +145,16 @@ def login(payload: UserLoginRequest, db: Session = Depends(get_db)):
 
 @api_router.post("/auth/forgot-password", response_model=ForgotPasswordResponse)
 def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.email == payload.email).first()
-    reset_token = None
-    reset_link = None
-    if user:
-        reset_token = generate_token()
-        user.reset_token = reset_token
-        user.reset_token_expires_at = datetime.datetime.utcnow() + datetime.timedelta(hours=2)
-        db.commit()
-        reset_link = f"/reset-password?token={reset_token}"
-
-    return ForgotPasswordResponse(
-        message="If that email address is registered, password reset instructions have been generated.",
-        demo_reset_token=reset_token,
-        demo_reset_link=reset_link
+    raise HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail="Password reset is currently disabled until email delivery (SMTP) is configured."
     )
 
 @api_router.post("/auth/reset-password", response_model=ResetPasswordResponse)
 def reset_password(payload: ResetPasswordRequest, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.reset_token == payload.token).first()
-    if not user or not user.reset_token_expires_at:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid or expired password reset token."
-        )
-    if user.reset_token_expires_at < datetime.datetime.utcnow():
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Password reset token has expired. Please request a new reset link."
-        )
-    hashed, salt = hash_password(payload.password)
-    user.hashed_password = hashed
-    user.salt = salt
-    user.reset_token = None
-    user.reset_token_expires_at = None
-    user.auth_token = generate_token()
-    user.updated_at = datetime.datetime.utcnow()
-    db.commit()
-
-    return ResetPasswordResponse(
-        message="Your password has been successfully reset. Please log in with your new password.",
-        success=True
+    raise HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail="Password reset is currently disabled until email delivery (SMTP) is configured."
     )
 
 @api_router.get("/auth/me", response_model=UserOut)
@@ -320,10 +292,7 @@ def process_payment_checkout(
         "billing_cycle": payload.billing_cycle,
         "amount": payload.amount,
         "currency": payload.currency,
-        "payment_method": payload.payment_method,
-        "card_last4": payload.card_last4 or "4242",
-        "upi_id": payload.upi_id,
-        "bank_name": payload.bank_name,
+        "payment_method": "demo",
         "status": "active",
         "activated_at": now_iso,
         "renews_at": (datetime.datetime.utcnow() + datetime.timedelta(days=365 if payload.billing_cycle == "annual" else 30)).isoformat()
@@ -465,10 +434,11 @@ async def upload_resume(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail={"error": {"code": e.code, "message": e.message}}
         )
-    except Exception as e:
+    except Exception:
+        logger.exception("Unhandled error while processing uploaded resume")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail={"error": {"code": "UPLOAD_FAILED", "message": f"File parsing failed: {str(e)}"}}
+            detail={"error": {"code": "UPLOAD_FAILED", "message": "Could not process the uploaded file. Please ensure it is a valid PDF, DOCX, or TXT file."}}
         )
 
 # 3. Analyze resume

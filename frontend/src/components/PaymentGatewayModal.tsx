@@ -40,27 +40,24 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   const [showSummaryDetailsMobile, setShowSummaryDetailsMobile] = useState(false);
   
   // Customer details
-  const [customerName, setCustomerName] = useState(user?.full_name || 'Alex Morgan');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || 'alex@example.com');
+  const [customerName, setCustomerName] = useState(user?.full_name || '');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || '');
 
   useEffect(() => {
     if (user?.full_name) {
       setCustomerName(user.full_name);
-      setNameOnCard(user.full_name);
     }
     if (user?.email) {
       setCustomerEmail(user.email);
     }
   }, [user]);
 
-  // Card fields
-  const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
-  const [cardExpiry, setCardExpiry] = useState('12/28');
-  const [cardCvv, setCardCvv] = useState('888');
-  const [nameOnCard, setNameOnCard] = useState(user?.full_name || 'Alex Morgan');
-
-  // UPI fields
-  const [upiId, setUpiId] = useState('alex@okaxis');
+  // Read-only demo placeholders (never transmitted to server)
+  const cardNumber = '•••• •••• •••• 4242';
+  const cardExpiry = '12/99';
+  const cardCvv = '•••';
+  const nameOnCard = user?.full_name || 'Demo Candidate';
+  const upiId = 'demo@example';
   const [upiVerified, setUpiVerified] = useState(false);
 
   // Net banking
@@ -77,47 +74,14 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
   const basePrice = billingCycle === 'monthly' ? 12 : 99;
   const savingsText = billingCycle === 'annual' ? 'Save 30% ($45/yr saved)' : null;
 
-  // Format Card Number input
-  const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let val = e.target.value.replace(/\D/g, '').substring(0, 16);
-    let formatted = val.match(/.{1,4}/g)?.join(' ') || val;
-    setCardNumber(formatted);
-  };
-
-  // Format Expiry input
-  const handleExpiryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let val = e.target.value.replace(/\D/g, '').substring(0, 4);
-    if (val.length >= 3) {
-      val = val.substring(0, 2) + '/' + val.substring(2);
-    }
-    setCardExpiry(val);
-  };
-
-  const handlePay = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMessage('');
-    setStatus('processing');
-
-    try {
-      setProcessingMessage('Encrypting transaction details with 256-bit SSL...');
-      await new Promise((r) => setTimeout(r, 600));
-
-      setProcessingMessage('Authenticating payment with banking gateway...');
-      await new Promise((r) => setTimeout(r, 800));
-
-      setProcessingMessage('Activating Pro Career Builder membership...');
-
       const payload = {
         plan: 'pro',
         billing_cycle: billingCycle,
         amount: basePrice,
         currency: 'USD',
-        payment_method: paymentMethod,
-        customer_email: customerEmail,
-        customer_name: customerName,
-        card_last4: cardNumber.replace(/\D/g, '').slice(-4) || '4242',
-        upi_id: paymentMethod === 'upi' ? upiId : undefined,
-        bank_name: paymentMethod === 'netbanking' ? selectedBank : undefined
+        payment_method: 'demo',
+        customer_email: customerEmail || undefined,
+        customer_name: customerName || undefined
       };
 
       const res = await apiClient.post('/payments/checkout', payload);
@@ -447,6 +411,24 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
 
             {/* Right Payment Form Column */}
             <div className={styles.formCol}>
+              <div
+                style={{
+                  padding: '10px 14px',
+                  borderRadius: '10px',
+                  background: 'var(--warning-subtle)',
+                  border: '1px solid var(--warning-border)',
+                  color: 'var(--warning)',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  marginBottom: '16px'
+                }}
+              >
+                <AlertCircle size={16} style={{ flexShrink: 0 }} />
+                <span>Demo only — do not enter real card or UPI details. No payment data is transmitted.</span>
+              </div>
               <form onSubmit={handlePay}>
                 {/* Customer Information */}
                 <div style={{ marginBottom: '18px' }}>
@@ -549,13 +531,10 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                       <div style={{ position: 'relative' }}>
                         <input
                           type="text"
-                          required
+                          readOnly
                           value={cardNumber}
-                          onChange={handleCardNumberChange}
-                          placeholder="4242 4242 4242 4242"
-                          maxLength={19}
                           className={styles.inputField}
-                          style={{ paddingRight: '40px', letterSpacing: '0.05em' }}
+                          style={{ paddingRight: '40px', letterSpacing: '0.05em', opacity: 0.75, cursor: 'not-allowed' }}
                         />
                         <CreditCard size={18} color="var(--primary)" style={{ position: 'absolute', right: '12px', top: '14px' }} />
                       </div>
@@ -568,12 +547,10 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                         </label>
                         <input
                           type="text"
-                          required
+                          readOnly
                           value={cardExpiry}
-                          onChange={handleExpiryChange}
-                          placeholder="MM/YY"
-                          maxLength={5}
                           className={styles.inputField}
+                          style={{ opacity: 0.75, cursor: 'not-allowed' }}
                         />
                       </div>
                       <div>
@@ -582,27 +559,24 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                         </label>
                         <input
                           type="password"
-                          required
+                          readOnly
                           value={cardCvv}
-                          onChange={(e) => setCardCvv(e.target.value.substring(0, 4))}
-                          placeholder="888"
-                          maxLength={4}
                           className={styles.inputField}
+                          style={{ opacity: 0.75, cursor: 'not-allowed' }}
                         />
                       </div>
                     </div>
 
                     <div>
                       <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '4px' }}>
-                        NAME ON CARD
+                        NAME ON CARD (DEMO)
                       </label>
                       <input
                         type="text"
-                        required
+                        readOnly
                         value={nameOnCard}
-                        onChange={(e) => setNameOnCard(e.target.value)}
-                        placeholder="Name as it appears on card"
                         className={styles.inputField}
+                        style={{ opacity: 0.75, cursor: 'not-allowed' }}
                       />
                     </div>
                   </div>
@@ -657,14 +631,10 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <input
                         type="text"
+                        readOnly
                         value={upiId}
-                        onChange={(e) => {
-                          setUpiId(e.target.value);
-                          setUpiVerified(false);
-                        }}
-                        placeholder="yourname@okaxis"
                         className={styles.inputField}
-                        style={{ flex: 1 }}
+                        style={{ flex: 1, opacity: 0.75, cursor: 'not-allowed' }}
                       />
                       <button
                         type="button"

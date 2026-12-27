@@ -182,7 +182,6 @@ def test_forgot_and_reset_password_flow():
     ts = int(time.time())
     email = f"reset.flow.{ts}@careerpath.ai"
     old_pass = "OldPassword123!"
-    new_pass = "NewPassword456!"
 
     # Signup
     client.post("/api/auth/signup", json={
@@ -193,41 +192,20 @@ def test_forgot_and_reset_password_flow():
         "terms_accepted": True
     })
 
-    # Forgot password
+    # Forgot password is disabled until SMTP is configured and must never leak tokens
     res_forgot = client.post("/api/auth/forgot-password", json={"email": email})
-    assert res_forgot.status_code == 200
-    reset_token = res_forgot.json()["demo_reset_token"]
-    assert reset_token is not None
+    assert res_forgot.status_code == 503
+    body = res_forgot.json()
+    assert "demo_reset_token" not in body
+    assert "demo_reset_link" not in body
 
-    # Test reset with invalid token
-    res_invalid = client.post("/api/auth/reset-password", json={
-        "token": "completely_bogus_token",
-        "password": new_pass,
-        "confirm_password": new_pass
-    })
-    assert res_invalid.status_code == 400
-
-    # Test reset with valid token
+    # Reset endpoint is also disabled
     res_reset = client.post("/api/auth/reset-password", json={
-        "token": reset_token,
-        "password": new_pass,
-        "confirm_password": new_pass
+        "token": "any_token",
+        "password": "NewPassword456!",
+        "confirm_password": "NewPassword456!"
     })
-    assert res_reset.status_code == 200
-
-    # Verify old password fails
-    res_login_old = client.post("/api/auth/login", json={
-        "email": email,
-        "password": old_pass
-    })
-    assert res_login_old.status_code == 401
-
-    # Verify new password succeeds
-    res_login_new = client.post("/api/auth/login", json={
-        "email": email,
-        "password": new_pass
-    })
-    assert res_login_new.status_code == 200
+    assert res_reset.status_code == 503
 
 def test_career_onboarding_wizard():
     ts = int(time.time())
@@ -289,26 +267,17 @@ def test_expired_reset_token():
         "terms_accepted": True
     })
 
-    # Trigger forgot-password
+    # Password reset is disabled until SMTP delivery is configured
     res = client.post("/api/auth/forgot-password", json={"email": email})
-    token = res.json()["demo_reset_token"]
+    assert res.status_code == 503
+    assert "demo_reset_token" not in res.json()
 
-    # Manually expire the token in database
-    db = SessionLocal()
-    user = db.query(User).filter(User.email == email).first()
-    assert user is not None
-    user.reset_token_expires_at = datetime.datetime.utcnow() - datetime.timedelta(hours=2)
-    db.commit()
-    db.close()
-
-    # Try resetting password
     res_reset = client.post("/api/auth/reset-password", json={
-        "token": token,
+        "token": "expired_or_any_token",
         "password": "NewValidPassword123!",
         "confirm_password": "NewValidPassword123!"
     })
-    assert res_reset.status_code == 400
-    assert "expired" in res_reset.json()["detail"].lower()
+    assert res_reset.status_code == 503
 
 
 def test_onboarding_field_validations():

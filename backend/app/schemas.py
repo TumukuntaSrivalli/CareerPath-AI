@@ -414,8 +414,6 @@ class AuthTokenResponse(BaseModel):
 
 class ForgotPasswordResponse(BaseModel):
     message: str
-    demo_reset_token: Optional[str] = None
-    demo_reset_link: Optional[str] = None
 
 
 class ResetPasswordResponse(BaseModel):
@@ -428,12 +426,9 @@ class PaymentCheckoutRequest(BaseModel):
     billing_cycle: str = "monthly"  # "monthly" | "annual"
     amount: float = 12.00
     currency: str = "USD"
-    payment_method: str = "card"    # "card" | "upi" | "netbanking" | "wallet"
+    payment_method: str = "demo"
     customer_email: Optional[str] = None
     customer_name: Optional[str] = None
-    card_last4: Optional[str] = "4242"
-    upi_id: Optional[str] = None
-    bank_name: Optional[str] = None
 
 
 class PaymentCheckoutResponse(BaseModel):

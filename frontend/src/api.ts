@@ -1,8 +1,21 @@
 import axios from 'axios';
 
-const getApiBaseUrl = () => {
-  if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL;
+const getApiBaseUrl = (): string => {
+  const rawEnv = (import.meta.env.VITE_API_URL || '').trim();
+  if (rawEnv) {
+    let normalized = rawEnv.replace(/\/+$/, '');
+    if (!/^https?:\/\//i.test(normalized)) {
+      normalized = `https://${normalized}`;
+    }
+    if (!normalized.endsWith('/api')) {
+      normalized = `${normalized}/api`;
+    }
+    try {
+      new URL(normalized);
+      return normalized;
+    } catch {
+      // Fall through to safe local default if malformed
+    }
   }
   if (
     typeof window !== 'undefined' &&
@@ -10,7 +23,7 @@ const getApiBaseUrl = () => {
     window.location.hostname !== 'localhost' &&
     window.location.hostname !== '127.0.0.1'
   ) {
-    return `http://${window.location.hostname}:8000/api`;
+    return `${window.location.protocol}//${window.location.hostname}:8000/api`;
   }
   return 'http://127.0.0.1:8000/api';
 };
