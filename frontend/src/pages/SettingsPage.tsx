@@ -20,7 +20,7 @@ export const SettingsPage = () => {
     try {
       const res = await apiClient.get('/health');
       const elapsed = Math.round(performance.now() - start);
-      setBackendStatus(res.data.status === 'ok' ? 'Online & Healthy' : 'Degraded');
+      setBackendStatus(res.data.status === 'healthy' || res.data.status === 'ok' ? 'Online & Healthy' : 'Degraded');
       setBackendLatency(elapsed);
     } catch {
       setBackendStatus('Offline / Unreachable');
@@ -78,13 +78,13 @@ export const SettingsPage = () => {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-main)', color: 'var(--text-main)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
       <Navbar />
 
       <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 24px 80px' }}>
         {/* Header Breadcrumb & Sanskrit Title */}
         <div style={{ marginBottom: '32px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
             <Settings size={14} />
             <span>Configuration &amp; Local Data Control</span>
           </div>
@@ -217,7 +217,7 @@ export const SettingsPage = () => {
 
               <div style={{ background: 'var(--bg-alt)', padding: '16px', borderRadius: '10px' }}>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>PING LATENCY</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginTop: '4px' }}>
+                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '4px' }}>
                   {backendLatency !== null ? `${backendLatency} ms` : 'N/A'}
                 </div>
               </div>
@@ -262,8 +262,8 @@ export const SettingsPage = () => {
                     padding: '10px 18px',
                     borderRadius: '8px',
                     border: retentionMode === 'indefinite' ? '2px solid var(--primary)' : '1px solid var(--border-color)',
-                    background: retentionMode === 'indefinite' ? 'var(--primary-glow)' : 'var(--bg-alt)',
-                    color: 'var(--text-main)',
+                    background: retentionMode === 'indefinite' ? 'var(--primary-subtle)' : 'var(--bg-alt)',
+                    color: 'var(--text-primary)',
                     fontWeight: 600,
                     fontSize: '0.85rem',
                     cursor: 'pointer'
@@ -277,8 +277,8 @@ export const SettingsPage = () => {
                     padding: '10px 18px',
                     borderRadius: '8px',
                     border: retentionMode === 'session' ? '2px solid var(--primary)' : '1px solid var(--border-color)',
-                    background: retentionMode === 'session' ? 'var(--primary-glow)' : 'var(--bg-alt)',
-                    color: 'var(--text-main)',
+                    background: retentionMode === 'session' ? 'var(--primary-subtle)' : 'var(--bg-alt)',
+                    color: 'var(--text-primary)',
                     fontWeight: 600,
                     fontSize: '0.85rem',
                     cursor: 'pointer'
@@ -376,7 +376,7 @@ export const SettingsPage = () => {
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
                     background: 'transparent',
-                    color: 'var(--text-main)',
+                    color: 'var(--text-primary)',
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}

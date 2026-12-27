@@ -91,13 +91,13 @@ export const RoadmapPage = () => {
   const totalWeeks = phases.reduce((acc, p) => acc + (p.estimated_weeks || 0), 0);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-main)', color: 'var(--text-main)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
       <Navbar />
 
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 80px' }}>
         {/* Header Breadcrumb & Sanskrit Title */}
         <div style={{ marginBottom: '32px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
             <Compass size={14} />
             <span>Strategic Learning Pathway</span>
           </div>
@@ -135,7 +135,7 @@ export const RoadmapPage = () => {
                 borderRadius: '10px',
                 border: '1px solid var(--border-color)',
                 background: 'var(--bg-alt)',
-                color: 'var(--text-main)',
+                color: 'var(--text-primary)',
                 fontSize: '0.95rem',
                 fontWeight: 600,
                 outline: 'none',
@@ -300,7 +300,7 @@ export const RoadmapPage = () => {
                           <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
                             KEY DELIVERABLES:
                           </div>
-                          <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.85rem', color: 'var(--text-main)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.85rem', color: 'var(--text-primary)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                             {phase.milestones.map((m, idx) => (
                               <li key={idx}>{m}</li>
                             ))}
@@ -367,7 +367,7 @@ export const RoadmapPage = () => {
                               fontSize: '1.05rem', 
                               fontWeight: 700,
                               textDecoration: isDone ? 'line-through' : 'none',
-                              color: isDone ? 'var(--text-muted)' : 'var(--text-main)'
+                              color: isDone ? 'var(--text-muted)' : 'var(--text-primary)'
                             }}>
                               {item.skill}
                             </h4>
@@ -381,7 +381,7 @@ export const RoadmapPage = () => {
                           borderRadius: '100px',
                           fontSize: '0.72rem',
                           fontWeight: 700,
-                          background: isDone ? 'rgba(16, 185, 129, 0.12)' : 'var(--primary-glow)',
+                          background: isDone ? 'rgba(16, 185, 129, 0.12)' : 'var(--primary-subtle)',
                           color: isDone ? '#10B981' : 'var(--primary)',
                           whiteSpace: 'nowrap'
                         }}>
@@ -401,7 +401,7 @@ export const RoadmapPage = () => {
                           <Award size={14} style={{ color: 'var(--primary)' }} />
                           PORTFOLIO DELIVERABLE:
                         </div>
-                        <div style={{ color: 'var(--text-main)', fontWeight: 500 }}>
+                        <div style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
                           {item.project}
                         </div>
                       </div>

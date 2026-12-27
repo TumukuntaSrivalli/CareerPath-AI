@@ -147,9 +147,9 @@ export const PricingPage: React.FC = () => {
               gap: '6px',
               padding: '6px 14px',
               borderRadius: '100px',
-              background: 'var(--lime-subtle)',
+              background: 'var(--primary-subtle)',
               border: '1px solid var(--lime-border)',
-              color: 'var(--lime)',
+              color: 'var(--primary)',
               fontSize: '0.78rem',
               fontWeight: 700,
               textTransform: 'uppercase',
@@ -198,7 +198,7 @@ export const PricingPage: React.FC = () => {
               key={tier.name}
               style={{
                 background: 'var(--card-bg)',
-                border: tier.highlighted ? '2px solid var(--lime)' : '1px solid var(--border-color)',
+                border: tier.highlighted ? '2px solid var(--primary)' : '1px solid var(--border-color)',
                 borderRadius: '20px',
                 padding: '30px 24px',
                 display: 'flex',
@@ -217,14 +217,14 @@ export const PricingPage: React.FC = () => {
                       fontWeight: 700,
                       padding: '4px 10px',
                       borderRadius: '100px',
-                      background: tier.highlighted ? 'var(--lime-subtle)' : 'var(--bg-subtle)',
-                      color: tier.highlighted ? 'var(--lime)' : 'var(--text-secondary)',
+                      background: tier.highlighted ? 'var(--primary-subtle)' : 'var(--bg-subtle)',
+                      color: tier.highlighted ? 'var(--primary)' : 'var(--text-secondary)',
                       border: '1px solid var(--border-color)'
                     }}
                   >
                     {tier.badge}
                   </span>
-                  {tier.highlighted && <Zap size={18} color="var(--lime)" />}
+                  {tier.highlighted && <Zap size={18} color="var(--primary)" />}
                 </div>
 
                 <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px' }}>
@@ -250,7 +250,7 @@ export const PricingPage: React.FC = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {tier.features.map((feat) => (
                       <div key={feat} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                        <Check size={16} color="var(--lime)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                        <Check size={16} color="var(--primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -300,15 +300,15 @@ export const PricingPage: React.FC = () => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShieldCheck size={18} color="var(--lime)" />
+            <ShieldCheck size={18} color="var(--primary)" />
             <span>256-Bit SSL Payment Protection</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Sparkles size={18} color="var(--lime)" />
+            <Sparkles size={18} color="var(--primary)" />
             <span>Instant Pro Account Activation</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Check size={18} color="var(--lime)" />
+            <Check size={18} color="var(--primary)" />
             <span>14-Day Money-Back Guarantee</span>
           </div>
         </div>

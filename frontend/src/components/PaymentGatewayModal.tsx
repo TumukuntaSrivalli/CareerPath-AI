@@ -410,15 +410,15 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   </span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Check size={14} color="var(--lime)" />
+                      <Check size={14} color="var(--primary)" />
                       <span>Unlimited AI Resume Match & Scoring</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Check size={14} color="var(--lime)" />
+                      <Check size={14} color="var(--primary)" />
                       <span>STAR Bullet Point AI Rewriter</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Check size={14} color="var(--lime)" />
+                      <Check size={14} color="var(--primary)" />
                       <span>Unlimited AI Mock Interviews with Feedback</span>
                     </div>
                   </div>
@@ -440,7 +440,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                   gap: '8px'
                 }}
               >
-                <ShieldCheck size={16} color="var(--lime)" style={{ flexShrink: 0 }} />
+                <ShieldCheck size={16} color="var(--primary)" style={{ flexShrink: 0 }} />
                 <span>14-day money-back guarantee. Cancel anytime.</span>
               </div>
             </div>
@@ -557,7 +557,7 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
                           className={styles.inputField}
                           style={{ paddingRight: '40px', letterSpacing: '0.05em' }}
                         />
-                        <CreditCard size={18} color="var(--lime)" style={{ position: 'absolute', right: '12px', top: '14px' }} />
+                        <CreditCard size={18} color="var(--primary)" style={{ position: 'absolute', right: '12px', top: '14px' }} />
                       </div>
                     </div>
 

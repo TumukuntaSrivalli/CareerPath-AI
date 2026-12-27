@@ -96,13 +96,13 @@ export const PortfolioPage = () => {
     : items.filter((i) => i.category === activeCategory);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-main)', color: 'var(--text-main)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
       <Navbar />
 
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 80px' }}>
         {/* Header Breadcrumb & Sanskrit Title */}
         <div style={{ marginBottom: '32px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
             <Award size={14} />
             <span>Verified Evidence &amp; Artifacts</span>
           </div>
@@ -133,7 +133,7 @@ export const PortfolioPage = () => {
                   borderRadius: '100px',
                   border: '1px solid var(--border-color)',
                   background: activeCategory === cat ? 'var(--primary)' : 'var(--card-bg)',
-                  color: activeCategory === cat ? '#FFFFFF' : 'var(--text-main)',
+                  color: activeCategory === cat ? '#FFFFFF' : 'var(--text-primary)',
                   fontWeight: 600,
                   fontSize: '0.85rem',
                   cursor: 'pointer',
@@ -194,7 +194,7 @@ export const PortfolioPage = () => {
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
                     background: 'var(--bg-alt)',
-                    color: 'var(--text-main)',
+                    color: 'var(--text-primary)',
                     fontSize: '0.9rem',
                     outline: 'none',
                     boxSizing: 'border-box'
@@ -215,7 +215,7 @@ export const PortfolioPage = () => {
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
                     background: 'var(--bg-alt)',
-                    color: 'var(--text-main)',
+                    color: 'var(--text-primary)',
                     fontSize: '0.9rem',
                     outline: 'none',
                     boxSizing: 'border-box'
@@ -244,7 +244,7 @@ export const PortfolioPage = () => {
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
                     background: 'var(--bg-alt)',
-                    color: 'var(--text-main)',
+                    color: 'var(--text-primary)',
                     fontSize: '0.9rem',
                     outline: 'none',
                     boxSizing: 'border-box'
@@ -267,7 +267,7 @@ export const PortfolioPage = () => {
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
                     background: 'var(--bg-alt)',
-                    color: 'var(--text-main)',
+                    color: 'var(--text-primary)',
                     fontSize: '0.9rem',
                     outline: 'none',
                     boxSizing: 'border-box'
@@ -291,7 +291,7 @@ export const PortfolioPage = () => {
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
                   background: 'var(--bg-alt)',
-                  color: 'var(--text-main)',
+                  color: 'var(--text-primary)',
                   fontSize: '0.9rem',
                   outline: 'none',
                   boxSizing: 'border-box',
@@ -383,7 +383,7 @@ export const PortfolioPage = () => {
                         padding: '3px 8px',
                         borderRadius: '6px',
                         background: 'var(--bg-alt)',
-                        color: 'var(--text-main)',
+                        color: 'var(--text-primary)',
                         fontSize: '0.75rem',
                         fontWeight: 600
                       }}

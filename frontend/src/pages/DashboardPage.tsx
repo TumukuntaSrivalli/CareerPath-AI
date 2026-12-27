@@ -24,7 +24,7 @@ import { apiClient } from '../api';
 import 'react-circular-progressbar/dist/styles.css';
 
 export const DashboardPage = () => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'resumes' | 'careers' | 'skills' | 'roadmap' | 'interviews' | 'history'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'resumes' | 'skills'>('overview');
   const [analyses, setAnalyses] = useState<any[]>([]);
   const [progress, setProgress] = useState<any[]>([]);
   const [profile, setProfile] = useState<any>(null);
@@ -80,14 +80,14 @@ export const DashboardPage = () => {
   const isEmptyUser = analyses.length === 0 && versions.length === 0;
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-main)', color: 'var(--text-main)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
       <Navbar />
 
       <main style={{ maxWidth: '1280px', margin: '0 auto', padding: '36px 24px 80px' }}>
         {/* Top Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '20px', marginBottom: '28px' }}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--primary)', background: 'var(--primary-glow)', padding: '4px 12px', borderRadius: '100px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--primary)', background: 'var(--primary-subtle)', padding: '4px 12px', borderRadius: '100px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
               <LayoutDashboard size={14} /> Career Operating System
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '6px', flexWrap: 'wrap' }}>
@@ -150,10 +150,7 @@ export const DashboardPage = () => {
           {[
             { id: 'overview', label: 'Overview', icon: LayoutDashboard },
             { id: 'resumes', label: 'My Resumes & Versions', icon: FileText },
-            { id: 'careers', label: 'Career Paths', icon: Compass },
-            { id: 'skills', label: 'Skill Progress', icon: Target },
-            { id: 'roadmap', label: 'Learning Roadmap', icon: Layers },
-            { id: 'interviews', label: 'Interview Arena', icon: MessageSquare }
+            { id: 'skills', label: 'Skill Progress', icon: Target }
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -213,7 +210,7 @@ export const DashboardPage = () => {
                     width: '64px',
                     height: '64px',
                     borderRadius: '16px',
-                    background: 'var(--primary-glow)',
+                    background: 'var(--primary-subtle)',
                     color: 'var(--primary)',
                     display: 'flex',
                     alignItems: 'center',
@@ -285,7 +282,7 @@ export const DashboardPage = () => {
                         />
                       </div>
                       <div>
-                        <div style={{ fontSize: '0.85rem', color: 'var(--text-main)', fontWeight: 600 }}>
+                        <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                           Mode: <span style={{ textTransform: 'capitalize', color: 'var(--primary)' }}>{latestAnalysis.mode}</span>
                         </div>
                         <button
@@ -499,7 +496,7 @@ export const DashboardPage = () => {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                       <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>{ver.title}</h4>
-                      <span style={{ fontSize: '0.72rem', background: 'var(--primary-glow)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.72rem', background: 'var(--primary-subtle)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
                         {ver.style}
                       </span>
                     </div>
@@ -521,61 +518,7 @@ export const DashboardPage = () => {
           </div>
         )}
 
-        {/* ── TAB 3: CAREER PATHS ── */}
-        {!loading && activeTab === 'careers' && (
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-              <div>
-                <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 6px 0' }}>Explore 9 Curated Career Paths</h2>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>
-                  Beginner to advanced roadmaps, projects, and interview questions.
-                </p>
-              </div>
-              <button className="btn-secondary" onClick={() => navigate('/careers')}>
-                View Full Paths Directory
-              </button>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-              {[
-                { id: 'ai-ml', title: 'AI/ML Engineer', level: 'Mid to Senior', skills: 'Python, PyTorch, Scikit-Learn, FastAPI' },
-                { id: 'full-stack', title: 'Full-Stack Developer', level: 'Mid-Level', skills: 'React, TypeScript, Node.js, PostgreSQL' },
-                { id: 'data-analyst', title: 'Data Analyst', level: 'Entry to Mid', skills: 'SQL, Python, Tableau, Excel' },
-                { id: 'cloud', title: 'Cloud Engineer', level: 'Mid to Senior', skills: 'AWS, Docker, Kubernetes, Terraform' },
-                { id: 'cybersecurity', title: 'Cybersecurity Analyst', level: 'Entry to Mid', skills: 'Network Security, SIEM, Wireshark' },
-                { id: 'ui-ux', title: 'UI/UX Designer', level: 'Entry to Mid', skills: 'Figma, Wireframing, User Research, WCAG' }
-              ].map((c) => (
-                <div
-                  key={c.id}
-                  style={{
-                    background: 'var(--card-bg)',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '12px',
-                    padding: '20px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between'
-                  }}
-                >
-                  <div>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
-                      {c.level}
-                    </span>
-                    <h4 style={{ margin: '4px 0 8px 0', fontSize: '1.15rem', fontWeight: 800 }}>{c.title}</h4>
-                    <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '0 0 16px 0' }}>
-                      Core Stack: {c.skills}
-                    </p>
-                  </div>
-                  <button className="btn-secondary" style={{ fontSize: '0.8rem', padding: '6px 14px' }} onClick={() => navigate(`/careers/${c.id}`)}>
-                    View Path Details <ArrowRight size={12} />
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── TAB 4: SKILL PROGRESS ── */}
+        {/* ── TAB 3: SKILL PROGRESS ── */}
         {!loading && activeTab === 'skills' && (
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
@@ -621,7 +564,7 @@ export const DashboardPage = () => {
                         item.status === 'Completed'
                           ? 'var(--success-subtle)'
                           : item.status === 'In progress'
-                          ? 'var(--primary-glow)'
+                          ? 'var(--primary-subtle)'
                           : 'var(--input-bg)',
                       color:
                         item.status === 'Completed'
@@ -639,34 +582,6 @@ export const DashboardPage = () => {
           </div>
         )}
 
-        {/* ── TAB 5: ROADMAP ── */}
-        {!loading && activeTab === 'roadmap' && (
-          <div style={{ textAlign: 'center', padding: '40px 20px', background: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
-            <Layers size={40} style={{ color: 'var(--primary)', marginBottom: '14px' }} />
-            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 10px 0' }}>7-Phase Guided Career Roadmap</h2>
-            <p style={{ color: 'var(--text-muted)', maxWidth: '540px', margin: '0 auto 24px', lineHeight: 1.6 }}>
-              Programming → DSA → Role Skills → Projects → Portfolio → Interview → Resume.
-              Explore step-by-step milestones, public tutorials, and capstone project instructions.
-            </p>
-            <button className="btn-primary" onClick={() => navigate('/roadmap')}>
-              Explore 7-Phase Roadmap <ArrowRight size={16} />
-            </button>
-          </div>
-        )}
-
-        {/* ── TAB 6: INTERVIEW ── */}
-        {!loading && activeTab === 'interviews' && (
-          <div style={{ textAlign: 'center', padding: '40px 20px', background: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
-            <MessageSquare size={40} style={{ color: 'var(--primary)', marginBottom: '14px' }} />
-            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, margin: '0 0 10px 0' }}>Technical & STAR Mock Arena</h2>
-            <p style={{ color: 'var(--text-muted)', maxWidth: '540px', margin: '0 auto 24px', lineHeight: 1.6 }}>
-              Generate technical depth, system architecture, and behavioral STAR questions. Receive immediate automated evaluations across clarity, specificity, and evidence.
-            </p>
-            <button className="btn-primary" onClick={() => navigate('/interview')}>
-              Launch Interview Practice <ArrowRight size={16} />
-            </button>
-          </div>
-        )}
       </main>
     </div>
   );

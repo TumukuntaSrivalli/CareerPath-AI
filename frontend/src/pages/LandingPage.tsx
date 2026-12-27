@@ -32,7 +32,6 @@ const EIGHT_CAREERS = [
   {
     id: 'ai-ml',
     title: 'AI & Machine Learning',
-    devanagari: '',
     level: 'Mid to Senior',
     desc: 'Develop predictive statistical models, neural networks, and generative RAG pipelines.',
     skills: ['Python', 'PyTorch', 'FastAPI', 'Scikit-Learn', 'RAG'],
@@ -41,7 +40,6 @@ const EIGHT_CAREERS = [
   {
     id: 'full-stack',
     title: 'Full-Stack Engineer',
-    devanagari: '',
     level: 'Mid-Level',
     desc: 'Build scalable web applications across modern React frontends and cloud-backed microservices.',
     skills: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
@@ -50,7 +48,6 @@ const EIGHT_CAREERS = [
   {
     id: 'data-analyst',
     title: 'Data Analyst',
-    devanagari: '',
     level: 'Entry to Mid',
     desc: 'Turn raw operational records into actionable executive dashboards, KPI metrics, and cohort analysis.',
     skills: ['SQL', 'Python', 'Tableau', 'Excel', 'Statistics'],
@@ -59,7 +56,6 @@ const EIGHT_CAREERS = [
   {
     id: 'cloud',
     title: 'Cloud Architect',
-    devanagari: '',
     level: 'Mid to Senior',
     desc: 'Design, provision, and secure fault-tolerant multi-region cloud infrastructures and VPC networks.',
     skills: ['AWS', 'Docker', 'Terraform', 'Kubernetes', 'Linux'],
@@ -68,7 +64,6 @@ const EIGHT_CAREERS = [
   {
     id: 'cybersecurity',
     title: 'Cybersecurity Analyst',
-    devanagari: '',
     level: 'Entry to Mid',
     desc: 'Defend digital infrastructure by analyzing threat intelligence, vulnerability scans, and SIEM logs.',
     skills: ['Network Security', 'Linux', 'Splunk', 'Wireshark', 'OWASP'],
@@ -77,7 +72,6 @@ const EIGHT_CAREERS = [
   {
     id: 'ui-ux',
     title: 'UI/UX Product Designer',
-    devanagari: '',
     level: 'Entry to Mid',
     desc: 'Craft intuitive, accessible digital experiences, design systems, and responsive interactive prototypes.',
     skills: ['Figma', 'User Research', 'Design Systems', 'WCAG', 'Wireframing'],
@@ -86,7 +80,6 @@ const EIGHT_CAREERS = [
   {
     id: 'backend',
     title: 'Backend Systems Engineer',
-    devanagari: '',
     level: 'Mid-Level',
     desc: 'Engineer resilient database transaction schemas, low-latency APIs, and asynchronous message queues.',
     skills: ['Python', 'PostgreSQL', 'Redis', 'Docker', 'System Design'],
@@ -95,7 +88,6 @@ const EIGHT_CAREERS = [
   {
     id: 'data-scientist',
     title: 'Data Scientist',
-    devanagari: '',
     level: 'Mid to Senior',
     desc: 'Apply rigorous inferential statistics, experimentation, and machine learning to high-impact challenges.',
     skills: ['Python', 'SQL', 'Predictive Modeling', 'Hypothesis Testing', 'R'],

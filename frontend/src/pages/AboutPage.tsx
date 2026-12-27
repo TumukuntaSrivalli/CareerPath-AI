@@ -64,14 +64,14 @@ export const AboutPage = () => {
       <main style={{ maxWidth: '1100px', margin: '0 auto', padding: '40px 24px 80px' }}>
         {/* Hero Section */}
         <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--lime)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '20px', border: '1px solid var(--lime-border)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '20px', border: '1px solid var(--lime-border)' }}>
             <Compass size={14} />
             <span>CareerPath AI — The Philosophy</span>
           </div>
           <h1 style={{ fontSize: '2.8rem', fontWeight: 800, letterSpacing: '-0.02em', margin: '0 0 16px 0' }}>
             Empirical, Explainable <span className="gradient-text">Career Guidance</span>
           </h1>
-          <p style={{ fontSize: '1.4rem', color: 'var(--lime)', fontWeight: 600, margin: '0 0 20px 0' }}>
+          <p style={{ fontSize: '1.4rem', color: 'var(--primary)', fontWeight: 600, margin: '0 0 20px 0' }}>
             Intelligent Resume Analyzer &amp; Career Learning Platform
           </p>
           <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '740px', margin: '0 auto', lineHeight: 1.7 }}>
@@ -101,7 +101,7 @@ export const AboutPage = () => {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: 'var(--lime)' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: 'var(--primary)' }}>
                     {p.title}
                   </h3>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase' }}>
@@ -126,7 +126,7 @@ export const AboutPage = () => {
           boxShadow: 'var(--shadow-md)'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-            <HelpCircle size={24} style={{ color: 'var(--lime)' }} />
+            <HelpCircle size={24} style={{ color: 'var(--primary)' }} />
             <h2 style={{ fontSize: '1.5rem', fontWeight: 800, margin: 0 }}>
               The Truth About &ldquo;ATS Scores&rdquo;
             </h2>
@@ -148,7 +148,7 @@ export const AboutPage = () => {
         {/* Section 3: The 6-Criteria Rubric Breakdown */}
         <div style={{ marginBottom: '64px' }}>
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--lime)', textTransform: 'uppercase', marginBottom: '8px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', marginBottom: '8px' }}>
               <Layers size={14} /> Open Mathematical Rubric (100 Points Total)
             </div>
             <h2 style={{ fontSize: '1.8rem', fontWeight: 800, margin: 0 }}>
@@ -179,7 +179,7 @@ export const AboutPage = () => {
                       fontSize: '0.78rem',
                       fontWeight: 700,
                       background: 'var(--primary-subtle)',
-                      color: 'var(--lime)',
+                      color: 'var(--primary)',
                       border: '1px solid var(--lime-border)'
                     }}>
                       Weight: {c.points} ({c.percentage})

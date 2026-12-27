@@ -268,13 +268,13 @@ B.S. in Computer Science | State University | Graduated 2021
   const v2Obj = versions.find((v) => v.id === compareV2);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-main)', color: 'var(--text-main)' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg-color)', color: 'var(--text-primary)' }}>
       <Navbar />
 
       <main style={{ maxWidth: '1280px', margin: '0 auto', padding: '36px 24px 80px' }}>
         {/* Header Breadcrumb */}
         <div style={{ marginBottom: '28px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-glow)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '12px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '12px' }}>
             <Edit3 size={14} />
             <span>AI Resume Engineering Hub</span>
           </div>
@@ -358,7 +358,7 @@ B.S. in Computer Science | State University | Graduated 2021
                     <select
                       value={roleTarget}
                       onChange={(e) => setRoleTarget(e.target.value)}
-                      style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-main)' }}
+                      style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-primary)' }}
                     >
                       <option>Full-Stack Engineer</option>
                       <option>Frontend Developer</option>
@@ -378,7 +378,7 @@ B.S. in Computer Science | State University | Graduated 2021
                     <select
                       value={style}
                       onChange={(e) => setStyle(e.target.value as any)}
-                      style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-main)' }}
+                      style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-primary)' }}
                     >
                       <option value="achievement-focused">Achievement-Oriented (X-Y-Z)</option>
                       <option value="technical">Technical Depth &amp; Stack</option>
@@ -405,7 +405,7 @@ B.S. in Computer Science | State University | Graduated 2021
                         borderRadius: '100px',
                         border: '1px solid var(--border-color)',
                         background: isListening ? 'var(--danger-subtle)' : 'var(--input-bg)',
-                        color: isListening ? 'var(--danger)' : 'var(--text-main)',
+                        color: isListening ? 'var(--danger)' : 'var(--text-primary)',
                         fontSize: '0.75rem',
                         fontWeight: 600,
                         cursor: 'pointer'
@@ -422,7 +422,7 @@ B.S. in Computer Science | State University | Graduated 2021
                     value={bulletText}
                     onChange={(e) => setBulletText(e.target.value)}
                     placeholder="e.g. Worked on the API endpoints and helped with database migrations."
-                    style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-main)', fontSize: '0.92rem', lineHeight: 1.5 }}
+                    style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-primary)', fontSize: '0.92rem', lineHeight: 1.5 }}
                   />
                 </div>
 
@@ -468,7 +468,7 @@ B.S. in Computer Science | State University | Graduated 2021
                     <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase' }}>
                       OPTIMIZED ENGINEERING BULLET
                     </span>
-                    <span style={{ fontSize: '0.72rem', background: 'var(--primary-glow)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '4px' }}>
+                    <span style={{ fontSize: '0.72rem', background: 'var(--primary-subtle)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '4px' }}>
                       {result.source || 'rule-based'}
                     </span>
                   </div>
@@ -483,7 +483,7 @@ B.S. in Computer Science | State University | Graduated 2021
 
                   <div style={{ marginBottom: '18px' }}>
                     <div style={{ fontSize: '0.78rem', color: 'var(--primary)', fontWeight: 700, marginBottom: '4px' }}>IMPROVED STATEMENT</div>
-                    <div style={{ background: 'var(--primary-subtle)', border: '1px solid var(--primary)', padding: '12px 14px', borderRadius: '8px', fontSize: '0.94rem', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.5 }}>
+                    <div style={{ background: 'var(--primary-subtle)', border: '1px solid var(--primary)', padding: '12px 14px', borderRadius: '8px', fontSize: '0.94rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.5 }}>
                       {currentFinalBullet()}
                     </div>
                   </div>
@@ -508,7 +508,7 @@ B.S. in Computer Science | State University | Graduated 2021
                         placeholder="e.g. 35%, 10,000 users, 2 weeks"
                         value={customMetricInput}
                         onChange={(e) => setCustomMetricInput(e.target.value)}
-                        style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--card-bg)', color: 'var(--text-main)', fontSize: '0.85rem' }}
+                        style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--card-bg)', color: 'var(--text-primary)', fontSize: '0.85rem' }}
                       />
                     </div>
                   )}
@@ -580,7 +580,7 @@ B.S. in Computer Science | State University | Graduated 2021
                   value={versionTitle}
                   onChange={(e) => setVersionTitle(e.target.value)}
                   placeholder="e.g. Senior Full-Stack Engineer - Targeted"
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-main)', fontSize: '0.86rem' }}
+                  style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-primary)', fontSize: '0.86rem' }}
                 />
               </div>
               <div>
@@ -592,7 +592,7 @@ B.S. in Computer Science | State University | Graduated 2021
                   value={changeNotes}
                   onChange={(e) => setChangeNotes(e.target.value)}
                   placeholder="e.g. Added Redis caching metrics and Docker containerization bullets"
-                  style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-main)', fontSize: '0.86rem' }}
+                  style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-primary)', fontSize: '0.86rem' }}
                 />
               </div>
             </div>
@@ -607,7 +607,7 @@ B.S. in Computer Science | State University | Graduated 2021
                   rows={22}
                   value={fullResumeText}
                   onChange={(e) => setFullResumeText(e.target.value)}
-                  style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-main)', fontFamily: 'monospace', fontSize: '0.88rem', lineHeight: 1.6 }}
+                  style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-color)', background: 'var(--input-bg)', color: 'var(--text-primary)', fontFamily: 'monospace', fontSize: '0.88rem', lineHeight: 1.6 }}
                 />
               </div>
 
@@ -656,7 +656,7 @@ B.S. in Computer Science | State University | Graduated 2021
                     <select
                       value={compareV1 || ''}
                       onChange={(e) => setCompareV1(Number(e.target.value))}
-                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-main)' }}
+                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}
                     >
                       {versions.map((v) => (
                         <option key={v.id} value={v.id}>
@@ -673,7 +673,7 @@ B.S. in Computer Science | State University | Graduated 2021
                     <select
                       value={compareV2 || ''}
                       onChange={(e) => setCompareV2(Number(e.target.value))}
-                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-main)' }}
+                      style={{ width: '100%', padding: '8px 12px', borderRadius: '8px', background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}
                     >
                       {versions.map((v) => (
                         <option key={v.id} value={v.id}>
@@ -722,7 +722,7 @@ B.S. in Computer Science | State University | Graduated 2021
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
                       <h4 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>{ver.title}</h4>
-                      <span style={{ fontSize: '0.72rem', background: 'var(--primary-glow)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '4px' }}>
+                      <span style={{ fontSize: '0.72rem', background: 'var(--primary-subtle)', color: 'var(--primary)', padding: '2px 8px', borderRadius: '4px' }}>
                         {ver.style}
                       </span>
                     </div>
