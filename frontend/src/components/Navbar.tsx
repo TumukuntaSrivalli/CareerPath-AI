@@ -84,7 +84,7 @@ export const Navbar: React.FC = () => {
   const handleLogout = async () => {
     await logout();
     setUserDropdownOpen(false);
-    navigate('/');
+    navigate('/login', { replace: true });
   };
 
   // Active state helpers
@@ -387,16 +387,11 @@ export const Navbar: React.FC = () => {
               )}
             </div>
           ) : (
-            /* Logged Out: Sign In & Highlighted Lime Get Started Button */
-            <>
-              <Link to="/login" className={styles.signInLink}>
-                Sign In
-              </Link>
-              <Link to="/signup" className={styles.getStartedBtn}>
-                <Sparkles size={14} />
-                <span>Get Started</span>
-              </Link>
-            </>
+            /* Logged Out: Single clean Auth CTA (no duplicate buttons or logout) */
+            <Link to="/signup" className={styles.getStartedBtn}>
+              <Sparkles size={14} />
+              <span>Get Started</span>
+            </Link>
           )}
 
           {/* Mobile Menu Hamburger Button */}
@@ -569,29 +564,12 @@ export const Navbar: React.FC = () => {
                 </button>
               </>
             ) : (
-              <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
-                <Link
-                  to="/login"
-                  onClick={() => setMobileOpen(false)}
-                  style={{
-                    flex: 1,
-                    textAlign: 'center',
-                    padding: '10px 14px',
-                    borderRadius: '8px',
-                    border: '1px solid var(--border-color)',
-                    color: 'var(--text-primary)',
-                    textDecoration: 'none',
-                    fontWeight: 600,
-                    fontSize: '0.88rem'
-                  }}
-                >
-                  Sign In
-                </Link>
+              <div style={{ display: 'flex', marginTop: '6px' }}>
                 <Link
                   to="/signup"
                   onClick={() => setMobileOpen(false)}
                   className={styles.getStartedBtn}
-                  style={{ flex: 1, justifyContent: 'center' }}
+                  style={{ width: '100%', justifyContent: 'center' }}
                 >
                   <Sparkles size={14} />
                   <span>Get Started</span>

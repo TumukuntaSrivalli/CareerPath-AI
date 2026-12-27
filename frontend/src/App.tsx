@@ -32,27 +32,27 @@ function App() {
         <Router>
           <div className="app-container">
             <Routes>
-              {/* Public Routes (Try core tools without forced login) */}
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/pricing" element={<PricingPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/analyze" element={<AnalyzerApp />} />
-              <Route path="/careers" element={<CareersPage />} />
-              <Route path="/careers/:id" element={<CareerDetailPage />} />
-              <Route path="/skills" element={<SkillsPage />} />
-              <Route path="/roadmap" element={<RoadmapPage />} />
-              <Route path="/interview" element={<InterviewPage />} />
-              <Route path="/login" element={<LoginPage />} />
+              {/* Public Authentication Routes (Entry Gate) */}
               <Route path="/signup" element={<SignupPage />} />
+              <Route path="/login" element={<LoginPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-              {/* Protected Routes (Personal saved workspace) */}
+              {/* Protected Website Routes (Accessible only after Sign Up / Sign In) */}
+              <Route path="/" element={<ProtectedRoute><LandingPage /></ProtectedRoute>} />
               <Route path="/onboarding" element={<ProtectedRoute><CareerOnboardingPage /></ProtectedRoute>} />
               <Route path="/welcome" element={<ProtectedRoute><WelcomePage /></ProtectedRoute>} />
               <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+              <Route path="/analyze" element={<ProtectedRoute><AnalyzerApp /></ProtectedRoute>} />
+              <Route path="/careers" element={<ProtectedRoute><CareersPage /></ProtectedRoute>} />
+              <Route path="/careers/:id" element={<ProtectedRoute><CareerDetailPage /></ProtectedRoute>} />
+              <Route path="/skills" element={<ProtectedRoute><SkillsPage /></ProtectedRoute>} />
+              <Route path="/roadmap" element={<ProtectedRoute><RoadmapPage /></ProtectedRoute>} />
+              <Route path="/interview" element={<ProtectedRoute><InterviewPage /></ProtectedRoute>} />
               <Route path="/editor" element={<ProtectedRoute><EditorPage /></ProtectedRoute>} />
               <Route path="/portfolio" element={<ProtectedRoute><PortfolioPage /></ProtectedRoute>} />
+              <Route path="/pricing" element={<ProtectedRoute><PricingPage /></ProtectedRoute>} />
+              <Route path="/about" element={<ProtectedRoute><AboutPage /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
               <Route path="/history" element={<ProtectedRoute><HistoryPage /></ProtectedRoute>} />
             </Routes>

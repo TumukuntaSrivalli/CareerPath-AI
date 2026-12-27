@@ -56,8 +56,8 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   }
 
   if (!isAuthenticated) {
-    // Redirect unauthenticated visitors to login, preserving intended destination
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    // Redirect unauthenticated visitors to sign-up first, preserving intended destination
+    return <Navigate to="/signup" state={{ from: location }} replace />;
   }
 
   return <>{children}</>;
