@@ -1,73 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { 
-  Settings, Moon, Sun, Download, Trash2, CheckCircle2, 
-  ShieldCheck, Server, AlertTriangle, RefreshCw
+  Settings, Moon, Sun, Trash2, CheckCircle2, 
+  ShieldCheck, AlertTriangle
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import BackButton from '../components/BackButton';
 import { useTheme } from '../context/ThemeContext';
-import { apiClient } from '../api';
 
 export const SettingsPage = () => {
   const { theme, toggleTheme } = useTheme();
-  const [retentionMode, setRetentionMode] = useState<'indefinite' | 'session'>('indefinite');
-  const [backendStatus, setBackendStatus] = useState<string>('Checking...');
-  const [backendLatency, setBackendLatency] = useState<number | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [clearedSuccess, setClearedSuccess] = useState(false);
-
-  const checkHealth = async () => {
-    const start = performance.now();
-    try {
-      const res = await apiClient.get('/health');
-      const elapsed = Math.round(performance.now() - start);
-      setBackendStatus(res.data.status === 'healthy' || res.data.status === 'ok' ? 'Online & Healthy' : 'Degraded');
-      setBackendLatency(elapsed);
-    } catch {
-      setBackendStatus('Offline / Unreachable');
-      setBackendLatency(null);
-    }
-  };
-
-  useEffect(() => {
-    checkHealth();
-  }, []);
-
-  const handleExportData = async () => {
-    let analyses = [];
-    try {
-      const res = await apiClient.get('/analyses');
-      analyses = res.data;
-    } catch (e) {
-      console.warn('Could not fetch server analyses for backup:', e);
-    }
-
-    const backupData = {
-      exported_at: new Date().toISOString(),
-      platform: 'CareerPath AI',
-      version: '1.0.0',
-      theme_preference: theme,
-      analyses_history: analyses,
-      portfolio_items: JSON.parse(localStorage.getItem('careerpath_portfolio_items') || localStorage.getItem('kaushal_portfolio_items') || '[]'),
-      custom_skills: JSON.parse(localStorage.getItem('careerpath_skills_custom') || localStorage.getItem('kaushal_skills_custom') || '[]'),
-      rule_engine_weights: {
-        skill_coverage: 30,
-        experience: 20,
-        projects: 15,
-        job_requirement_coverage: 15,
-        achievement_specificity: 10,
-        readability: 10
-      }
-    };
-
-    const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `careerpath-ai-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   const handleClearAllData = () => {
     localStorage.removeItem('careerpath_portfolio_items');
@@ -97,7 +40,7 @@ export const SettingsPage = () => {
             System Settings & Privacy
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', maxWidth: '780px', lineHeight: 1.6, margin: 0 }}>
-            Configure your interface, audit backend server health, export your full career progress bundle, or reset all local storage.
+            Configure your interface or reset all local storage.
           </p>
         </div>
 
@@ -178,135 +121,6 @@ export const SettingsPage = () => {
                 <Sun size={18} style={{ color: '#27372E' }} /> Warm Off-White Light
               </button>
             </div>
-          </div>
-
-          {/* Card 2: AI Engine & Server Diagnostic */}
-          <div style={{
-            background: 'var(--card-bg)',
-            border: '1px solid var(--border-color)',
-            borderRadius: '16px',
-            padding: '28px',
-            boxShadow: 'var(--card-shadow)'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Server size={20} style={{ color: 'var(--primary)' }} />
-                Backend Engine Health & Diagnostics
-              </h3>
-              <button
-                onClick={checkHealth}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  color: 'var(--primary)',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px'
-                }}
-              >
-                <RefreshCw size={14} /> Ping Server
-              </button>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '16px' }}>
-              <div style={{ background: 'var(--bg-alt)', padding: '16px', borderRadius: '10px' }}>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>API STATUS</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: backendStatus.includes('Online') ? '#10B981' : '#EF4444', marginTop: '4px' }}>
-                  {backendStatus}
-                </div>
-              </div>
-
-              <div style={{ background: 'var(--bg-alt)', padding: '16px', borderRadius: '10px' }}>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>PING LATENCY</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '4px' }}>
-                  {backendLatency !== null ? `${backendLatency} ms` : 'N/A'}
-                </div>
-              </div>
-
-              <div style={{ background: 'var(--bg-alt)', padding: '16px', borderRadius: '10px' }}>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>ANALYSIS ENGINE</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)', marginTop: '4px' }}>
-                  Local Rule-Based (Private)
-                </div>
-              </div>
-            </div>
-
-            <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              Engine handles PyMuPDF document extraction, SQLite relational persistence, and exact 6-criteria scoring entirely within your local process.
-            </div>
-          </div>
-
-          {/* Card 3: Data Export & Retention */}
-          <div style={{
-            background: 'var(--card-bg)',
-            border: '1px solid var(--border-color)',
-            borderRadius: '16px',
-            padding: '28px',
-            boxShadow: 'var(--card-shadow)'
-          }}>
-            <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Download size={20} style={{ color: 'var(--secondary)' }} />
-              Data Ownership & Portability
-            </h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '0 0 20px 0' }}>
-              You own 100% of your career data. Export a complete JSON archive of your parsed resumes, rubric scores, roadmaps, and portfolio evidence at any time.
-            </p>
-
-            <div style={{ marginBottom: '24px' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
-                LOCAL RETENTION PREFERENCE
-              </label>
-              <div style={{ display: 'flex', gap: '12px' }}>
-                <button
-                  onClick={() => setRetentionMode('indefinite')}
-                  style={{
-                    padding: '10px 18px',
-                    borderRadius: '8px',
-                    border: retentionMode === 'indefinite' ? '2px solid var(--primary)' : '1px solid var(--border-color)',
-                    background: retentionMode === 'indefinite' ? 'var(--primary-subtle)' : 'var(--bg-alt)',
-                    color: 'var(--text-primary)',
-                    fontWeight: 600,
-                    fontSize: '0.85rem',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Indefinite (Save locally across visits)
-                </button>
-                <button
-                  onClick={() => setRetentionMode('session')}
-                  style={{
-                    padding: '10px 18px',
-                    borderRadius: '8px',
-                    border: retentionMode === 'session' ? '2px solid var(--primary)' : '1px solid var(--border-color)',
-                    background: retentionMode === 'session' ? 'var(--primary-subtle)' : 'var(--bg-alt)',
-                    color: 'var(--text-primary)',
-                    fontWeight: 600,
-                    fontSize: '0.85rem',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Session Only
-                </button>
-              </div>
-            </div>
-
-            <button
-              className="btn-primary"
-              onClick={handleExportData}
-              style={{
-                padding: '12px 24px',
-                fontSize: '0.92rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}
-            >
-              <Download size={16} /> Export All Data as JSON
-            </button>
           </div>
 
           {/* Card 4: Danger Zone */}
