@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 interface BackButtonProps {
   fallbackPath?: string;
@@ -8,23 +9,19 @@ interface BackButtonProps {
 }
 
 export const BackButton: React.FC<BackButtonProps> = ({
-  fallbackPath = '/dashboard',
-  label = 'Back'
+  fallbackPath,
+  label
 }) => {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
-  const handleBack = () => {
-    if (window.history.length > 2) {
-      navigate(-1);
-    } else {
-      navigate(fallbackPath);
-    }
-  };
+  const target = fallbackPath || (isAuthenticated ? '/dashboard' : '/');
+  const buttonLabel = label || (isAuthenticated ? 'Back to Dashboard' : 'Back to Home');
 
   return (
     <button
       type="button"
-      onClick={handleBack}
+      onClick={() => navigate(target)}
       className="btn-secondary"
       style={{
         display: 'inline-flex',
@@ -39,7 +36,7 @@ export const BackButton: React.FC<BackButtonProps> = ({
       }}
     >
       <ArrowLeft size={15} />
-      <span>{label}</span>
+      <span>{buttonLabel}</span>
     </button>
   );
 };

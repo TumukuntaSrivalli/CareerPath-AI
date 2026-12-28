@@ -88,51 +88,57 @@ export const Navbar: React.FC = () => {
   };
 
   // Active state helpers
-  const isCareerToolsActive = ['/analyze', '/editor', '/portfolio'].includes(location.pathname);
-  const isExploreActive =
+  const isResumeActive = ['/analyze', '/editor', '/history'].includes(location.pathname);
+  const isCareersActive =
     location.pathname.startsWith('/careers') ||
-    ['/skills', '/roadmap'].includes(location.pathname);
+    ['/skills', '/roadmap', '/portfolio'].includes(location.pathname);
 
-  // Dropdown items definition
-  const careerToolItems = [
+  // Dropdown items definition (clear, plain-English grouping)
+  const resumeMenuItems = [
     {
-      title: 'Resume Analyzer',
-      desc: 'AI rubric scoring & live keyword gap analysis',
+      title: 'Analyze Resume',
+      desc: 'Upload resume & get 100-point rubric breakdown',
       path: '/analyze',
       icon: <FileSearch size={18} />
     },
     {
-      title: 'Resume Editor',
-      desc: 'Refine bullets with quantified action verbs',
+      title: 'Resume Editor & PDF',
+      desc: 'Rewrite bullets & export formatted PDF resumes',
       path: '/editor',
       icon: <FileEdit size={18} />
     },
     {
-      title: 'Portfolio',
-      desc: 'Showcase verified capstones & proof-of-work',
-      path: '/portfolio',
-      icon: <Briefcase size={18} />
+      title: 'Analysis History',
+      desc: 'View your past resume scans & reports',
+      path: '/history',
+      icon: <HistoryIcon size={18} />
     }
   ];
 
-  const exploreItems = [
+  const careersMenuItems = [
     {
-      title: 'Career Paths',
-      desc: 'Explore 9 top engineering & tech tracks',
+      title: '9 Career Paths',
+      desc: 'Explore top tech roles & required stacks',
       path: '/careers',
       icon: <Compass size={18} />
     },
     {
-      title: 'Skill Development',
-      desc: 'Interactive skill tree & verification matrix',
+      title: 'Skill Tracker',
+      desc: 'Track skill gaps & learning progress',
       path: '/skills',
       icon: <Layers size={18} />
     },
     {
       title: 'Learning Roadmap',
-      desc: 'Step-by-step milestone curriculum',
+      desc: '7-phase step-by-step career curriculum',
       path: '/roadmap',
       icon: <Map size={18} />
+    },
+    {
+      title: 'GitHub Portfolio',
+      desc: 'Import repos & showcase proof-of-work',
+      path: '/portfolio',
+      icon: <Briefcase size={18} />
     }
   ];
 
@@ -157,140 +163,132 @@ export const Navbar: React.FC = () => {
             Home
           </NavLink>
 
-          {/* Dashboard (shown when signed in) */}
+          {/* Logged-in App Navigation */}
           {isAuthenticated && (
-            <NavLink
-              to="/dashboard"
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
-              }
-            >
-              Dashboard
-            </NavLink>
+            <>
+              <NavLink
+                to="/dashboard"
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                }
+              >
+                Dashboard
+              </NavLink>
+
+              {/* Resume Dropdown */}
+              <div className={styles.navItemWrapper} ref={careerToolsRef}>
+                <button
+                  type="button"
+                  className={`${styles.navDropdownTrigger} ${
+                    isResumeActive || careerToolsOpen ? styles.navTriggerActive : ''
+                  }`}
+                  onClick={() => {
+                    setCareerToolsOpen(!careerToolsOpen);
+                    setExploreOpen(false);
+                  }}
+                  aria-expanded={careerToolsOpen}
+                  aria-haspopup="true"
+                >
+                  <span>Resume</span>
+                  <span
+                    className={`${styles.dropdownChevron} ${
+                      careerToolsOpen ? styles.dropdownChevronOpen : ''
+                    }`}
+                  >
+                    <ChevronDown size={14} />
+                  </span>
+                </button>
+
+                {careerToolsOpen && (
+                  <div className={styles.dropdownPopover} role="menu">
+                    {resumeMenuItems.map((item) => {
+                      const isActive = location.pathname === item.path;
+                      return (
+                        <Link
+                          key={item.path}
+                          to={item.path}
+                          className={`${styles.dropdownItem} ${
+                            isActive ? styles.dropdownItemActive : ''
+                          }`}
+                          role="menuitem"
+                          onClick={() => setCareerToolsOpen(false)}
+                        >
+                          <div className={styles.dropdownIconBox}>{item.icon}</div>
+                          <div className={styles.dropdownTextCol}>
+                            <span className={styles.dropdownItemTitle}>{item.title}</span>
+                            <span className={styles.dropdownItemDesc}>{item.desc}</span>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Careers Dropdown */}
+              <div className={styles.navItemWrapper} ref={exploreRef}>
+                <button
+                  type="button"
+                  className={`${styles.navDropdownTrigger} ${
+                    isCareersActive || exploreOpen ? styles.navTriggerActive : ''
+                  }`}
+                  onClick={() => {
+                    setExploreOpen(!exploreOpen);
+                    setCareerToolsOpen(false);
+                  }}
+                  aria-expanded={exploreOpen}
+                  aria-haspopup="true"
+                >
+                  <span>Careers</span>
+                  <span
+                    className={`${styles.dropdownChevron} ${
+                      exploreOpen ? styles.dropdownChevronOpen : ''
+                    }`}
+                  >
+                    <ChevronDown size={14} />
+                  </span>
+                </button>
+
+                {exploreOpen && (
+                  <div className={styles.dropdownPopover} role="menu">
+                    {careersMenuItems.map((item) => {
+                      const isActive =
+                        item.path === '/careers'
+                          ? location.pathname.startsWith('/careers')
+                          : location.pathname === item.path;
+                      return (
+                        <Link
+                          key={item.path}
+                          to={item.path}
+                          className={`${styles.dropdownItem} ${
+                            isActive ? styles.dropdownItemActive : ''
+                          }`}
+                          role="menuitem"
+                          onClick={() => setExploreOpen(false)}
+                        >
+                          <div className={styles.dropdownIconBox}>{item.icon}</div>
+                          <div className={styles.dropdownTextCol}>
+                            <span className={styles.dropdownItemTitle}>{item.title}</span>
+                            <span className={styles.dropdownItemDesc}>{item.desc}</span>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Mock Interview */}
+              <NavLink
+                to="/interview"
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                }
+              >
+                Mock Interview
+              </NavLink>
+            </>
           )}
-
-          {/* Career Tools Dropdown */}
-          <div className={styles.navItemWrapper} ref={careerToolsRef}>
-            <button
-              type="button"
-              className={`${styles.navDropdownTrigger} ${
-                isCareerToolsActive || careerToolsOpen ? styles.navTriggerActive : ''
-              }`}
-              onClick={() => {
-                setCareerToolsOpen(!careerToolsOpen);
-                setExploreOpen(false);
-              }}
-              aria-expanded={careerToolsOpen}
-              aria-haspopup="true"
-            >
-              <span>Career Tools</span>
-              <span
-                className={`${styles.dropdownChevron} ${
-                  careerToolsOpen ? styles.dropdownChevronOpen : ''
-                }`}
-              >
-                <ChevronDown size={14} />
-              </span>
-            </button>
-
-            {careerToolsOpen && (
-              <div className={styles.dropdownPopover} role="menu">
-                {careerToolItems.map((item) => {
-                  const isActive = location.pathname === item.path;
-                  return (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className={`${styles.dropdownItem} ${
-                        isActive ? styles.dropdownItemActive : ''
-                      }`}
-                      role="menuitem"
-                      onClick={() => setCareerToolsOpen(false)}
-                    >
-                      <div className={styles.dropdownIconBox}>{item.icon}</div>
-                      <div className={styles.dropdownTextCol}>
-                        <span className={styles.dropdownItemTitle}>{item.title}</span>
-                        <span className={styles.dropdownItemDesc}>{item.desc}</span>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Explore Dropdown */}
-          <div className={styles.navItemWrapper} ref={exploreRef}>
-            <button
-              type="button"
-              className={`${styles.navDropdownTrigger} ${
-                isExploreActive || exploreOpen ? styles.navTriggerActive : ''
-              }`}
-              onClick={() => {
-                setExploreOpen(!exploreOpen);
-                setCareerToolsOpen(false);
-              }}
-              aria-expanded={exploreOpen}
-              aria-haspopup="true"
-            >
-              <span>Explore</span>
-              <span
-                className={`${styles.dropdownChevron} ${
-                  exploreOpen ? styles.dropdownChevronOpen : ''
-                }`}
-              >
-                <ChevronDown size={14} />
-              </span>
-            </button>
-
-            {exploreOpen && (
-              <div className={styles.dropdownPopover} role="menu">
-                {exploreItems.map((item) => {
-                  const isActive =
-                    item.path === '/careers'
-                      ? location.pathname.startsWith('/careers')
-                      : location.pathname === item.path;
-                  return (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className={`${styles.dropdownItem} ${
-                        isActive ? styles.dropdownItemActive : ''
-                      }`}
-                      role="menuitem"
-                      onClick={() => setExploreOpen(false)}
-                    >
-                      <div className={styles.dropdownIconBox}>{item.icon}</div>
-                      <div className={styles.dropdownTextCol}>
-                        <span className={styles.dropdownItemTitle}>{item.title}</span>
-                        <span className={styles.dropdownItemDesc}>{item.desc}</span>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Interview Prep */}
-          <NavLink
-            to="/interview"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
-            }
-          >
-            Interview Prep
-          </NavLink>
-
-          {/* Pricing */}
-          <NavLink
-            to="/pricing"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
-            }
-          >
-            Pricing
-          </NavLink>
         </nav>
 
         {/* 3. Right Side Actions */}
@@ -365,6 +363,16 @@ export const Navbar: React.FC = () => {
                   </Link>
 
                   <Link
+                    to="/pricing"
+                    className={styles.userDropdownLink}
+                    role="menuitem"
+                    onClick={() => setUserDropdownOpen(false)}
+                  >
+                    <Sparkles size={15} />
+                    <span>Plans &amp; Pricing</span>
+                  </Link>
+
+                  <Link
                     to="/settings"
                     className={styles.userDropdownLink}
                     role="menuitem"
@@ -422,102 +430,93 @@ export const Navbar: React.FC = () => {
           </NavLink>
 
           {isAuthenticated && (
-            <NavLink
-              to="/dashboard"
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`
-              }
-            >
-              Dashboard
-            </NavLink>
-          )}
+            <>
+              <NavLink
+                to="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`
+                }
+              >
+                Dashboard
+              </NavLink>
 
-          {/* Career Tools Accordion */}
-          <button
-            type="button"
-            className={styles.mobileSectionHeader}
-            onClick={() => setMobileToolsOpen(!mobileToolsOpen)}
-            aria-expanded={mobileToolsOpen}
-          >
-            <span>Career Tools</span>
-            <span
-              className={`${styles.dropdownChevron} ${
-                mobileToolsOpen ? styles.dropdownChevronOpen : ''
-              }`}
-            >
-              <ChevronDown size={14} />
-            </span>
-          </button>
-          {mobileToolsOpen && (
-            <div className={styles.mobileSubLinks}>
-              {careerToolItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={styles.mobileSubLink}
+              {/* Resume Accordion */}
+              <button
+                type="button"
+                className={styles.mobileSectionHeader}
+                onClick={() => setMobileToolsOpen(!mobileToolsOpen)}
+                aria-expanded={mobileToolsOpen}
+              >
+                <span>Resume</span>
+                <span
+                  className={`${styles.dropdownChevron} ${
+                    mobileToolsOpen ? styles.dropdownChevronOpen : ''
+                  }`}
                 >
-                  {item.icon}
-                  <span>{item.title}</span>
-                </Link>
-              ))}
-            </div>
-          )}
+                  <ChevronDown size={14} />
+                </span>
+              </button>
+              {mobileToolsOpen && (
+                <div className={styles.mobileSubLinks}>
+                  {resumeMenuItems.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setMobileOpen(false)}
+                      className={styles.mobileSubLink}
+                    >
+                      {item.icon}
+                      <span>{item.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
 
-          {/* Explore Accordion */}
-          <button
-            type="button"
-            className={styles.mobileSectionHeader}
-            onClick={() => setMobileExploreOpen(!mobileExploreOpen)}
-            aria-expanded={mobileExploreOpen}
-          >
-            <span>Explore</span>
-            <span
-              className={`${styles.dropdownChevron} ${
-                mobileExploreOpen ? styles.dropdownChevronOpen : ''
-              }`}
-            >
-              <ChevronDown size={14} />
-            </span>
-          </button>
-          {mobileExploreOpen && (
-            <div className={styles.mobileSubLinks}>
-              {exploreItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={styles.mobileSubLink}
+              {/* Careers Accordion */}
+              <button
+                type="button"
+                className={styles.mobileSectionHeader}
+                onClick={() => setMobileExploreOpen(!mobileExploreOpen)}
+                aria-expanded={mobileExploreOpen}
+              >
+                <span>Careers</span>
+                <span
+                  className={`${styles.dropdownChevron} ${
+                    mobileExploreOpen ? styles.dropdownChevronOpen : ''
+                  }`}
                 >
-                  {item.icon}
-                  <span>{item.title}</span>
-                </Link>
-              ))}
-            </div>
+                  <ChevronDown size={14} />
+                </span>
+              </button>
+              {mobileExploreOpen && (
+                <div className={styles.mobileSubLinks}>
+                  {careersMenuItems.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setMobileOpen(false)}
+                      className={styles.mobileSubLink}
+                    >
+                      {item.icon}
+                      <span>{item.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* Mock Interview */}
+              <NavLink
+                to="/interview"
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`
+                }
+              >
+                Mock Interview
+              </NavLink>
+            </>
           )}
-
-          {/* Interview Prep */}
-          <NavLink
-            to="/interview"
-            onClick={() => setMobileOpen(false)}
-            className={({ isActive }) =>
-              `${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`
-            }
-          >
-            Interview Prep
-          </NavLink>
-
-          {/* Pricing */}
-          <NavLink
-            to="/pricing"
-            onClick={() => setMobileOpen(false)}
-            className={({ isActive }) =>
-              `${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`
-            }
-          >
-            Pricing
-          </NavLink>
 
           {/* Mobile Auth Actions */}
           <div className={styles.mobileAuthBlock}>
