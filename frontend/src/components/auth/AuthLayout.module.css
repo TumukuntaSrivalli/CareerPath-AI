@@ -5,6 +5,7 @@
   flex-direction: column;
   overflow-x: hidden;
   background-color: var(--bg-color);
+  background-image: var(--radial-glow-1), var(--radial-glow-2);
   color: var(--text-primary);
 }
 

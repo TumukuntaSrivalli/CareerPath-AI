@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck, Lock, Sparkles } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 import ThemeToggle from '../ThemeToggle';
-import AuthVisualBackground from './AuthVisualBackground';
 import styles from './AuthLayout.module.css';
 
 interface AuthLayoutProps {
@@ -23,9 +22,6 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
 }) => {
   return (
     <div className={styles.authPage}>
-      {/* 360-degree rotating 3D career visuals background */}
-      <AuthVisualBackground />
-
       {/* Top Navbar */}
       <header className={styles.authNav}>
         <Link to="/" style={{ textDecoration: 'none' }}>
