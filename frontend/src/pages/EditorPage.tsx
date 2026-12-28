@@ -14,6 +14,7 @@ import {
   XCircle
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { apiClient } from '../api';
 
 interface SavedBullet {
@@ -305,6 +306,7 @@ B.S. in Computer Science | State University | Graduated 2021
       <Navbar />
 
       <main style={{ maxWidth: '1280px', margin: '0 auto', padding: '36px 24px 80px' }}>
+        <BackButton />
         {/* Header Breadcrumb */}
         <div style={{ marginBottom: '28px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '12px' }}>

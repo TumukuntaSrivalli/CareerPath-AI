@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Target, Plus } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { apiClient } from '../api';
 
 const SkillsPage = () => {
@@ -72,6 +73,7 @@ const SkillsPage = () => {
       <Navbar />
 
       <main style={{ flex: 1, padding: '40px 5% 60px', maxWidth: '1360px', margin: '0 auto', width: '100%' }}>
+        <BackButton />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--violet)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase' }}>

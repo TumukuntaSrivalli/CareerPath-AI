@@ -4,6 +4,7 @@ import {
   Target, Layers, HelpCircle
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 
 export const AboutPage = () => {
   const navigate = useNavigate();
@@ -62,6 +63,7 @@ export const AboutPage = () => {
       <Navbar />
 
       <main style={{ maxWidth: '1100px', margin: '0 auto', padding: '40px 24px 80px' }}>
+        <BackButton />
         {/* Hero Section */}
         <div style={{ textAlign: 'center', marginBottom: '64px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '20px', border: '1px solid var(--lime-border)' }}>

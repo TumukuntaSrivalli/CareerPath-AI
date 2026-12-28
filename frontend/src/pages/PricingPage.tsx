@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, Sparkles, ArrowRight, ShieldCheck, Zap, Lock } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import PaymentGatewayModal from '../components/PaymentGatewayModal';
 import CampusInquiryModal from '../components/CampusInquiryModal';
 import { useAuth } from '../context/AuthContext';
@@ -95,6 +96,7 @@ export const PricingPage: React.FC = () => {
       <Navbar />
 
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 16px 80px' }}>
+        <BackButton />
         {/* Notice Banner if user cancelled without paying */}
         {paymentNotice && (
           <div

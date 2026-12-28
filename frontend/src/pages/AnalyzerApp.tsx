@@ -19,6 +19,7 @@ import { useDropzone } from 'react-dropzone';
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import { useTheme } from '../context/ThemeContext';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { apiClient } from '../api';
 import styles from './AnalyzerApp.module.css';
 import 'react-circular-progressbar/dist/styles.css';
@@ -163,6 +164,7 @@ const AnalyzerApp = () => {
       <Navbar />
 
       <main className={styles.main}>
+        <BackButton />
         <AnimatePresence mode="wait">
           {!result && !loading && (
             <motion.div

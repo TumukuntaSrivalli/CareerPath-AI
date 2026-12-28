@@ -547,7 +547,7 @@ const LandingPage = () => {
           </div>
 
           <div className={`${styles.careerGrid} gsap-careers-grid`}>
-            {EIGHT_CAREERS.map((career) => (
+            {EIGHT_CAREERS.slice(0, 4).map((career) => (
               <motion.div
                 key={career.id}
                 whileHover={{ y: -4 }}
@@ -579,6 +579,16 @@ const LandingPage = () => {
               </motion.div>
             ))}
           </div>
+
+          <div style={{ textAlign: 'center', marginTop: '28px' }}>
+            <button
+              className="btn-secondary"
+              style={{ padding: '11px 22px', fontSize: '0.9rem' }}
+              onClick={() => navigate('/careers')}
+            >
+              Explore All 9 Career Paths <ArrowRight size={15} />
+            </button>
+          </div>
         </section>
 
         {/* ── 6. LEARNING MILESTONES ── */}
@@ -594,7 +604,7 @@ const LandingPage = () => {
           </div>
 
           <div className={styles.learningGrid}>
-            {EIGHT_LEARNING_CARDS.map((card, i) => (
+            {EIGHT_LEARNING_CARDS.slice(0, 3).map((card, i) => (
               <div key={i} className={styles.learningCard}>
                 <div>
                   <h3 className={styles.learningSkill}>{card.skill}</h3>
@@ -621,6 +631,16 @@ const LandingPage = () => {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '28px' }}>
+            <button
+              className="btn-secondary"
+              style={{ padding: '11px 22px', fontSize: '0.9rem' }}
+              onClick={() => navigate('/skills')}
+            >
+              View Full Skill Matrix &amp; Roadmaps <ArrowRight size={15} />
+            </button>
           </div>
         </section>
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, Clock, FileText, Trash2, RotateCcw, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { apiClient } from '../api';
 import styles from './HistoryPage.module.css';
 import Dashboard from '../components/Dashboard';
@@ -74,6 +75,7 @@ const HistoryPage = () => {
           </button>
         </div>
         <main className={styles.main}>
+        <BackButton />
           <Dashboard result={selectedResult} onReset={() => setSelectedResult(null)} />
         </main>
       </div>
@@ -85,6 +87,7 @@ const HistoryPage = () => {
       <Navbar />
 
       <main className={styles.main}>
+        <BackButton />
         <div className={styles.pageHeader}>
           <h1>
             Analysis <span className="gradient-text">History</span>

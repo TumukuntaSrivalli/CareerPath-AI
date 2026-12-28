@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Compass, ChevronRight, Layers, Cpu, Database, Cloud, Lock, Palette, Server, Target } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { apiClient } from '../api';
 
 const ICON_MAP: Record<string, any> = {
@@ -42,6 +43,7 @@ const CareersPage = () => {
       <Navbar />
 
       <main style={{ flex: 1, padding: '40px 5% 60px', maxWidth: '1360px', margin: '0 auto', width: '100%' }}>
+        <BackButton />
         <div style={{ marginBottom: '36px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--violet)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             <Compass size={14} /> CAREER PATH EXPLORER

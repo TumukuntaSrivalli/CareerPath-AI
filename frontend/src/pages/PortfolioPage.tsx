@@ -4,6 +4,7 @@ import {
   FolderGit2, Globe, FileCode, CheckSquare, Sparkles, Loader2 
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
 import { apiClient } from '../api';
 
 interface EvidenceItem {
@@ -162,6 +163,7 @@ export const PortfolioPage = () => {
       <Navbar />
 
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 80px' }}>
+        <BackButton />
         {/* Header Breadcrumb & Sanskrit Title */}
         <div style={{ marginBottom: '32px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '100px', background: 'var(--primary-subtle)', color: 'var(--primary)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '16px' }}>
